@@ -8,7 +8,6 @@
 :root {
   --primary: #1B2A4A;
   --primary-light: #2C3E7A;
-  --accent: #C62828;
   --accent-warm: #E65100;
   --success: #1B5E20;
   --success-bg: #E8F5E9;
@@ -29,11 +28,9 @@
   --shadow: 0 3px 10px rgba(27,42,74,0.12);
   --shadow-lg: 0 6px 20px rgba(27,42,74,0.18);
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -55,492 +52,192 @@ body {
   justify-content: space-between;
   gap: 12px;
 }
-
-.header-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 0.82rem;
-}
-
-.pts-badge {
-  background: var(--gold);
-  color: #3E2723;
-  padding: 3px 13px;
-  border-radius: 20px;
-  font-weight: 800;
-  font-size: 0.88rem;
-  letter-spacing: 0.3px;
-}
-
-.scene-label {
-  opacity: 0.72;
-  white-space: nowrap;
-}
+.header-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.header-right { display: flex; align-items: center; gap: 14px; font-size: 0.82rem; }
+.pts-badge { background: var(--gold); color: #3E2723; padding: 3px 13px; border-radius: 20px; font-weight: 800; font-size: 0.88rem; }
+.scene-label { opacity: 0.72; white-space: nowrap; }
 
 /* ── PROGRESS ── */
-.progress-wrap {
-  background: var(--primary);
-  padding: 0 24px 10px;
-}
-.progress-track {
-  background: rgba(255,255,255,0.18);
-  border-radius: 4px;
-  height: 5px;
-  overflow: hidden;
-}
-.progress-bar {
-  background: var(--gold);
-  height: 100%;
-  border-radius: 4px;
-  transition: width 0.5s ease;
-  width: 0%;
-}
+.progress-wrap { background: var(--primary); padding: 0 24px 10px; }
+.progress-track { background: rgba(255,255,255,0.18); border-radius: 4px; height: 5px; overflow: hidden; }
+.progress-bar { background: var(--gold); height: 100%; border-radius: 4px; transition: width 0.5s ease; width: 0%; }
 
 /* ── LAYOUT ── */
-.main {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 24px 16px 48px;
-}
+.main { max-width: 800px; margin: 0 auto; padding: 24px 16px 48px; }
 
 /* ── GRAMMAR TOGGLE ── */
-.grammar-toggle-row {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 14px;
-}
+.grammar-toggle-row { display: flex; justify-content: flex-end; margin-bottom: 14px; }
 .btn-grammar {
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  padding: 7px 16px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 0.83rem;
-  font-family: inherit;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.2s;
-  box-shadow: var(--shadow);
+  background: var(--primary); color: #fff; border: none; padding: 7px 16px;
+  border-radius: 20px; cursor: pointer; font-size: 0.83rem; font-family: inherit;
+  display: flex; align-items: center; gap: 6px; transition: background 0.2s; box-shadow: var(--shadow);
 }
 .btn-grammar:hover { background: var(--primary-light); }
 
 /* ── GRAMMAR PANEL ── */
-.grammar-panel {
-  background: var(--primary);
-  color: #fff;
-  border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 20px;
-  display: none;
-  animation: fadeSlide 0.25s ease;
-}
+.grammar-panel { background: var(--primary); color: #fff; border-radius: var(--radius); padding: 20px; margin-bottom: 20px; display: none; animation: fadeSlide 0.25s ease; }
 .grammar-panel.open { display: block; }
-.grammar-panel h3 {
-  font-size: 1rem;
-  color: var(--gold);
-  margin-bottom: 14px;
-}
-.g-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-  gap: 10px;
-}
-.g-verb {
-  background: rgba(255,255,255,0.09);
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-.g-verb .inf {
-  font-weight: 800;
-  color: var(--gold);
-  font-size: 0.85rem;
-  margin-bottom: 5px;
-}
-.g-verb .forms {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 8px;
-}
+.grammar-panel h3 { font-size: 1rem; color: var(--gold); margin-bottom: 14px; }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; }
+.g-verb { background: rgba(255,255,255,0.09); border-radius: 8px; padding: 10px 12px; font-size: 0.78rem; line-height: 1.5; }
+.g-verb .inf { font-weight: 800; color: var(--gold); font-size: 0.85rem; margin-bottom: 5px; }
+.g-verb .forms { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
 .g-verb .forms span { display: block; }
-.g-notice {
-  background: rgba(249,168,37,0.15);
-  border-left: 3px solid var(--gold);
-  border-radius: 0 6px 6px 0;
-  padding: 8px 12px;
-  font-size: 0.8rem;
-  margin-top: 14px;
-  color: #FFF9C4;
-  line-height: 1.6;
-}
+.g-notice { background: rgba(249,168,37,0.15); border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; padding: 8px 12px; font-size: 0.8rem; margin-top: 14px; color: #FFF9C4; line-height: 1.6; }
 
 /* ── CARD ── */
-.card {
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  margin-bottom: 20px;
-  animation: fadeSlide 0.3s ease;
-}
-.card-head {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-  color: #fff;
-  padding: 16px 22px;
-}
-.card-head.good  { background: linear-gradient(135deg, #1B5E20, #2E7D32); }
-.card-head.bad   { background: linear-gradient(135deg, #7B0000, #B71C1C); }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 20px; animation: fadeSlide 0.3s ease; }
+.card-head { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff; padding: 16px 22px; }
+.card-head.good   { background: linear-gradient(135deg, #1B5E20, #2E7D32); }
+.card-head.so-so  { background: linear-gradient(135deg, #E65100, #BF360C); }
 .card-head.choice-head { background: linear-gradient(135deg, #1A237E, #3949AB); }
-.card-tag {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  opacity: 0.78;
-  margin-bottom: 3px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.path-chip {
-  font-size: 0.7rem;
-  padding: 1px 7px;
-  border-radius: 10px;
-  font-weight: 700;
-  text-transform: none;
-  letter-spacing: 0;
-}
+.card-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px; opacity: 0.78; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+.path-chip { font-size: 0.7rem; padding: 1px 7px; border-radius: 10px; font-weight: 700; text-transform: none; letter-spacing: 0; }
 .chip-a { background: #FF8A65; color: #3E2723; }
 .chip-b { background: #81C784; color: #1B5E20; }
-.card-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
+.card-title { font-size: 1.25rem; font-weight: 700; }
 .card-body { padding: 20px 22px; }
 
 /* ── STORY TEXT ── */
-.story {
-  font-size: 1.02rem;
-  line-height: 1.85;
-  margin-bottom: 20px;
-  color: var(--text);
-}
+.story { font-size: 1.02rem; line-height: 1.85; margin-bottom: 20px; }
 .story p { margin-bottom: 10px; }
-.story .hl {
-  background: #FFF9C4;
-  padding: 0 4px;
-  border-radius: 3px;
-  font-weight: 600;
-}
-.story .blank-word {
-  display: inline-block;
-  min-width: 80px;
-  background: #E3F2FD;
-  border-bottom: 2px solid #1565C0;
-  padding: 0 6px;
-  border-radius: 3px 3px 0 0;
-  font-weight: 700;
-  color: #0D47A1;
-}
-.bubble {
-  background: #F8F9FA;
-  border-left: 4px solid var(--accent-warm);
-  padding: 10px 15px;
-  margin: 10px 0;
-  border-radius: 0 8px 8px 0;
-  font-style: italic;
-}
-.bubble .spk {
-  font-style: normal;
-  font-weight: 700;
-  color: var(--accent-warm);
-  font-size: 0.83rem;
-  margin-bottom: 3px;
-}
+.story .hl { background: #FFF9C4; padding: 0 4px; border-radius: 3px; font-weight: 600; }
+.story .blank-word { display: inline-block; min-width: 80px; background: #E3F2FD; border-bottom: 2px solid #1565C0; padding: 0 6px; border-radius: 3px 3px 0 0; font-weight: 700; color: #0D47A1; }
+.bubble { background: #F8F9FA; border-left: 4px solid var(--accent-warm); padding: 10px 15px; margin: 10px 0; border-radius: 0 8px 8px 0; font-style: italic; }
+.bubble .spk { font-style: normal; font-weight: 700; color: var(--accent-warm); font-size: 0.83rem; margin-bottom: 3px; }
 
 /* ── TASK SECTION ── */
-.task-section {
-  border-top: 2px dashed var(--border);
-  padding-top: 18px;
-  margin-top: 4px;
-}
-.task-instr {
-  background: var(--task-bg);
-  border-left: 4px solid var(--task-border);
-  border-radius: 0 8px 8px 0;
-  padding: 10px 15px;
-  font-size: 0.91rem;
-  font-weight: 700;
-  color: var(--task-text);
-  margin-bottom: 14px;
-}
-.task-q {
-  font-size: 1.06rem;
-  margin-bottom: 6px;
-}
-.task-q .gap {
-  display: inline-block;
-  min-width: 90px;
-  background: #E8EAF6;
-  border-bottom: 2.5px solid var(--task-border);
-  padding: 0 8px;
-  border-radius: 3px 3px 0 0;
-  font-weight: 700;
-  color: var(--task-border);
-}
-.task-hint {
-  font-size: 0.81rem;
-  color: var(--text-muted);
-  font-style: italic;
-  margin-bottom: 14px;
-}
+.task-section { border-top: 2px dashed var(--border); padding-top: 18px; margin-top: 4px; }
+.task-instr { background: var(--task-bg); border-left: 4px solid var(--task-border); border-radius: 0 8px 8px 0; padding: 10px 15px; font-size: 0.91rem; font-weight: 700; color: var(--task-text); margin-bottom: 14px; }
+.task-q { font-size: 1.06rem; margin-bottom: 6px; }
+.task-q .gap { display: inline-block; min-width: 90px; background: #E8EAF6; border-bottom: 2.5px solid var(--task-border); padding: 0 8px; border-radius: 3px 3px 0 0; font-weight: 700; color: var(--task-border); }
 
 /* ── OPTIONS ── */
-.opts-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 14px;
-}
+.opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 .opt-btn {
-  background: #fff;
-  border: 2px solid var(--border);
-  border-radius: 10px;
-  padding: 11px 16px;
-  cursor: pointer;
-  font-size: 1.02rem;
-  font-family: inherit;
-  font-weight: 600;
-  text-align: center;
-  transition: border-color 0.15s, background 0.15s, transform 0.15s;
-  color: var(--text);
+  background: #fff; border: 2px solid var(--border); border-radius: 10px;
+  padding: 11px 16px; cursor: pointer; font-size: 1.02rem; font-family: inherit;
+  font-weight: 600; text-align: center; transition: border-color 0.15s, background 0.15s, transform 0.15s; color: var(--text);
 }
-.opt-btn:not(:disabled):hover {
-  border-color: var(--accent-warm);
-  background: #FFF3E0;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(230,81,0,0.15);
-}
-.opt-btn.correct  { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
-.opt-btn.wrong    { background: var(--error-bg);   border-color: var(--error);           color: var(--error);   }
+.opt-btn:not(:disabled):hover { border-color: var(--accent-warm); background: #FFF3E0; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(230,81,0,0.15); }
+.opt-btn.correct { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+.opt-btn.wrong   { background: var(--error-bg);   border-color: var(--error);           color: var(--error); text-decoration: line-through; }
 .opt-btn:disabled { cursor: default; }
 
-/* ── FEEDBACK ── */
-.feedback {
-  display: none;
-  border-radius: 8px;
-  padding: 11px 15px;
-  margin-bottom: 14px;
-  font-size: 0.93rem;
-  line-height: 1.55;
+/* ── HINT SYSTEM ── */
+.hint { display: none; border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.93rem; line-height: 1.6; }
+.hint.show { display: block; animation: fadeSlide 0.2s ease; }
+
+/* After 1st wrong: targeted tip */
+.hint.tip {
+  background: #FFF8E1;
+  border-left: 4px solid #F9A825;
+  color: #4E342E;
 }
-.feedback.show   { display: block; }
-.feedback.ok     { background: var(--success-bg); border: 1px solid var(--success-border); color: #1B5E20; }
-.feedback.nope   { background: var(--error-bg);   border: 1px solid var(--error);           color: #7B0000; }
+/* After 2nd wrong: full conjugation */
+.hint.conj {
+  background: #E3F2FD;
+  border-left: 4px solid #1565C0;
+  color: #0D47A1;
+}
+.hint.conj .conj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 16px;
+  margin-top: 8px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.88rem;
+  background: rgba(255,255,255,0.5);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+/* After correct */
+.hint.ok { background: var(--success-bg); border: 1px solid var(--success-border); color: #1B5E20; }
+/* After 3 wrong: answer revealed */
+.hint.nope { background: var(--error-bg); border: 1px solid var(--error); color: #7B0000; }
 
 /* ── BUTTONS ── */
-.btn-next {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  padding: 12px 26px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 0.98rem;
-  font-weight: 700;
-  font-family: inherit;
-  transition: background 0.2s, transform 0.15s;
-  margin-top: 4px;
-}
-.btn-next.show  { display: inline-flex; }
+.btn-next { display: none; align-items: center; gap: 8px; background: var(--primary); color: #fff; border: none; padding: 12px 26px; border-radius: 10px; cursor: pointer; font-size: 0.98rem; font-weight: 700; font-family: inherit; transition: background 0.2s, transform 0.15s; margin-top: 4px; }
+.btn-next.show { display: inline-flex; }
 .btn-next:hover { background: var(--primary-light); transform: translateY(-1px); }
-
-.btn-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--accent-warm);
-  color: #fff;
-  border: none;
-  padding: 11px 22px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 0.95rem;
-  font-weight: 700;
-  font-family: inherit;
-  margin: 5px;
-  transition: background 0.2s, transform 0.15s;
-}
-.btn-action:hover       { background: #BF360C; transform: translateY(-1px); }
-.btn-action.secondary   { background: var(--primary); }
+.btn-action { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-warm); color: #fff; border: none; padding: 11px 22px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; font-weight: 700; font-family: inherit; margin: 5px; transition: background 0.2s, transform 0.15s; }
+.btn-action:hover { background: #BF360C; transform: translateY(-1px); }
+.btn-action.secondary { background: var(--primary); }
 .btn-action.secondary:hover { background: var(--primary-light); }
-.btn-action.green       { background: var(--success-border); }
+.btn-action.green { background: var(--success-border); }
 .btn-action.green:hover { background: var(--success); }
 
 /* ── CHOICE CARDS ── */
 .choices { display: grid; gap: 12px; margin-top: 4px; }
-.choice-item {
-  background: #fff;
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  cursor: pointer;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
-}
-.choice-item:hover {
-  border-color: var(--accent-warm);
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
-}
-.choice-letter {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1.05rem;
-  flex-shrink: 0;
-  color: #fff;
-}
+.choice-item { background: #fff; border: 2px solid var(--border); border-radius: var(--radius); padding: 16px 18px; cursor: pointer; display: flex; align-items: flex-start; gap: 14px; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+.choice-item:hover { border-color: var(--accent-warm); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.choice-letter { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.05rem; flex-shrink: 0; color: #fff; }
 .letter-a { background: var(--accent-warm); }
 .letter-b { background: var(--success-border); }
 .choice-text { flex: 1; }
-.choice-es { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+.choice-es { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
 .choice-de { font-size: 0.85rem; color: var(--text-muted); }
 
-/* ── SCORE / ENDING ── */
-.score-banner {
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  color: #fff;
-  border-radius: var(--radius);
-  padding: 28px 24px;
-  text-align: center;
-  margin-bottom: 22px;
-  animation: fadeSlide 0.3s ease;
-}
-.score-num {
-  font-size: 3.2rem;
-  font-weight: 800;
-  color: var(--gold);
-  line-height: 1;
-}
+/* ── SCORE / ENDINGS ── */
+.score-banner { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; border-radius: var(--radius); padding: 28px 24px; text-align: center; margin-bottom: 22px; animation: fadeSlide 0.3s ease; }
+.score-num { font-size: 3.2rem; font-weight: 800; color: var(--gold); line-height: 1; }
 .score-sub { margin-top: 6px; opacity: 0.85; font-size: 1.05rem; }
-
 .ending-center { text-align: center; padding: 12px 0 8px; }
-.ending-icon   { font-size: 4rem; margin-bottom: 10px; }
-.ending-title  { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
-.ending-body   { font-size: 0.98rem; color: var(--text-muted); max-width: 460px; margin: 0 auto 20px; line-height: 1.75; }
+.ending-icon { font-size: 4rem; margin-bottom: 10px; }
+.ending-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+.ending-body { font-size: 0.98rem; color: var(--text-muted); max-width: 460px; margin: 0 auto 20px; line-height: 1.75; }
 
 /* ── SUMMARY TABLE ── */
-.summary-section { margin-bottom: 24px; }
-.summary-head {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 14px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--border);
-}
-.verb-tbl {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.91rem;
-}
-.verb-tbl th {
-  background: var(--primary);
-  color: #fff;
-  padding: 8px 12px;
-  text-align: left;
-  font-weight: 700;
-}
-.verb-tbl td {
-  padding: 7px 12px;
-  border-bottom: 1px solid var(--border);
-}
+.summary-head { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+.verb-tbl { width: 100%; border-collapse: collapse; font-size: 0.91rem; margin-bottom: 16px; }
+.verb-tbl th { background: var(--primary); color: #fff; padding: 8px 12px; text-align: left; font-weight: 700; }
+.verb-tbl td { padding: 7px 12px; border-bottom: 1px solid var(--border); }
 .verb-tbl tr:nth-child(even) td { background: #F5F7FC; }
 .verb-tbl .ir { color: var(--accent-warm); font-weight: 700; }
-.warn-box {
-  background: #FFF8E1;
-  border-left: 4px solid var(--gold);
-  border-radius: 0 8px 8px 0;
-  padding: 12px 16px;
-  font-size: 0.87rem;
-  color: #4E342E;
-  line-height: 1.65;
-  margin-top: 16px;
-}
+.warn-box { background: #FFF8E1; border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 0.87rem; color: #4E342E; line-height: 1.65; margin-top: 16px; }
 
 /* ── REFLEXION ── */
-.ref-box {
-  border-radius: 10px;
-  padding: 16px 20px;
-  margin-bottom: 16px;
-  line-height: 1.7;
-  font-size: 0.97rem;
-}
+.ref-box { border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; line-height: 1.7; font-size: 0.97rem; }
 .ref-box.purple { background: var(--task-bg); border-left: 4px solid var(--task-border); color: var(--task-text); }
 .ref-box.blue   { background: #E3F2FD; border-left: 4px solid #1565C0; color: #0D47A1; }
-.ref-title      { font-weight: 800; margin-bottom: 6px; font-size: 0.95rem; }
+.ref-title { font-weight: 800; margin-bottom: 6px; font-size: 0.95rem; }
 
 /* ── INTRO ── */
 .intro-center { text-align: center; padding: 8px 0 12px; }
-.intro-icon   { font-size: 3.8rem; margin-bottom: 14px; }
-.intro-sub    { font-size: 1rem; color: var(--text-muted); margin-bottom: 18px; }
-.intro-desc   { font-size: 1.02rem; line-height: 1.8; margin-bottom: 22px; max-width: 500px; margin-left: auto; margin-right: auto; }
-.intro-rules  {
-  background: var(--task-bg);
-  border-radius: 10px;
-  padding: 14px 20px;
-  text-align: left;
-  max-width: 420px;
-  margin: 0 auto 22px;
-  font-size: 0.9rem;
-  color: var(--task-text);
-  line-height: 1.75;
-}
+.intro-icon { font-size: 3.8rem; margin-bottom: 14px; }
+.intro-rules { background: var(--task-bg); border-radius: 10px; padding: 14px 20px; text-align: left; max-width: 420px; margin: 0 auto 22px; font-size: 0.9rem; color: var(--task-text); line-height: 1.75; }
 .intro-rules strong { display: block; margin-bottom: 4px; }
 
-/* ── UTILS ── */
+/* ── HINT LEGEND ── */
+.hint-legend { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0 0; font-size: 0.8rem; }
+.hl-item { display: flex; align-items: center; gap: 5px; }
+.hl-dot { width: 10px; height: 10px; border-radius: 50%; }
+.hl-tip  { background: #F9A825; }
+.hl-conj { background: #1565C0; }
+.hl-ok   { background: var(--success-border); }
+
+/* ── ANIMATIONS ── */
 @keyframes fadeSlide {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 560px) {
-  .opts-grid      { grid-template-columns: 1fr; }
-  .header-title   { font-size: 0.92rem; }
-  .card-title     { font-size: 1.05rem; }
-  .g-grid         { grid-template-columns: 1fr 1fr; }
-  .app-header     { padding: 12px 14px; }
-  .card-body      { padding: 16px; }
+  .opts-grid { grid-template-columns: 1fr; }
+  .header-title { font-size: 0.9rem; }
+  .card-title { font-size: 1.05rem; }
+  .g-grid { grid-template-columns: 1fr 1fr; }
+  .app-header { padding: 12px 14px; }
+  .card-body { padding: 16px; }
+  .hint-legend { flex-direction: column; gap: 6px; }
 }
 @media (min-width: 1024px) {
   .main { padding: 32px 24px 60px; }
 }
 @media print {
   .app-header, .progress-wrap, .grammar-toggle-row, .grammar-panel,
-  .btn-grammar, .btn-next, .btn-action { display: none !important; }
+  .btn-next, .btn-action { display: none !important; }
   .main { padding: 0; }
   .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
 }
@@ -548,469 +245,374 @@ body {
 </head>
 <body>
 
-<!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
 <header class="app-header">
   <div class="header-title">📖 ¡La nota! – Indefinido-Abenteuer</div>
   <div class="header-right">
     <span class="pts-badge" id="pts-display">0 Pkt.</span>
-    <span class="scene-label" id="scene-label">Szene 1 / 9</span>
+    <span class="scene-label" id="scene-label">Szene 1 / 8</span>
   </div>
 </header>
 <div class="progress-wrap">
   <div class="progress-track"><div class="progress-bar" id="prog-bar"></div></div>
 </div>
 
-<!-- ═══════════════════════════════ MAIN ═══════════════════════════════ -->
 <main class="main">
-
-  <!-- GRAMMAR TOGGLE -->
   <div class="grammar-toggle-row">
     <button class="btn-grammar" onclick="toggleGrammar()">📋 Grammatik-Hilfe ein/aus</button>
   </div>
 
-  <!-- GRAMMAR PANEL -->
   <div class="grammar-panel" id="grammar-panel">
     <h3>📚 Indefinido – Alle wichtigen Formen</h3>
     <div class="g-grid">
-      <div class="g-verb">
-        <div class="inf">hablar (regelmäßig -AR)</div>
-        <div class="forms">
-          <span>yo hablé</span><span>nos. hablamos</span>
-          <span>tú hablaste</span><span>vos. hablasteis</span>
-          <span>él habló ✱</span><span>ellos hablaron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">comer (regelmäßig -ER)</div>
-        <div class="forms">
-          <span>yo comí</span><span>nos. comimos</span>
-          <span>tú comiste</span><span>vos. comisteis</span>
-          <span>él comió</span><span>ellos comieron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">ser / ir ⚡ (gleich!)</div>
-        <div class="forms">
-          <span>yo fui</span><span>nos. fuimos</span>
-          <span>tú fuiste</span><span>vos. fuisteis</span>
-          <span>él fue</span><span>ellos fueron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">estar ⚡ (estuv-)</div>
-        <div class="forms">
-          <span>yo estuve</span><span>nos. estuvimos</span>
-          <span>tú estuviste</span><span>vos. estuvisteis</span>
-          <span>él estuvo</span><span>ellos estuvieron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">tener ⚡ (tuv-)</div>
-        <div class="forms">
-          <span>yo tuve</span><span>nos. tuvimos</span>
-          <span>tú tuviste</span><span>vos. tuvisteis</span>
-          <span>él tuvo</span><span>ellos tuvieron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">hacer ⚡ (hic-/hiz-)</div>
-        <div class="forms">
-          <span>yo hice</span><span>nos. hicimos</span>
-          <span>tú hiciste</span><span>vos. hicisteis</span>
-          <span>él hizo</span><span>ellos hicieron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">decir ⚡ (dij-)</div>
-        <div class="forms">
-          <span>yo dije</span><span>nos. dijimos</span>
-          <span>tú dijiste</span><span>vos. dijisteis</span>
-          <span>él dijo</span><span>ellos dijeron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">dar ⚡ (kein Akzent!)</div>
-        <div class="forms">
-          <span>yo di</span><span>nos. dimos</span>
-          <span>tú diste</span><span>vos. disteis</span>
-          <span>él dio</span><span>ellos dieron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">poner ⚡ (pus-)</div>
-        <div class="forms">
-          <span>yo puse</span><span>nos. pusimos</span>
-          <span>tú pusiste</span><span>vos. pusisteis</span>
-          <span>él puso</span><span>ellos pusieron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">querer ⚡ (quis-)</div>
-        <div class="forms">
-          <span>yo quise</span><span>nos. quisimos</span>
-          <span>tú quisiste</span><span>vos. quisisteis</span>
-          <span>él quiso</span><span>ellos quisieron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">venir ⚡ (vin-)</div>
-        <div class="forms">
-          <span>yo vine</span><span>nos. vinimos</span>
-          <span>tú viniste</span><span>vos. vinisteis</span>
-          <span>él vino</span><span>ellos vinieron</span>
-        </div>
-      </div>
-      <div class="g-verb">
-        <div class="inf">ver ⚡ (kein Akzent!)</div>
-        <div class="forms">
-          <span>yo vi</span><span>nos. vimos</span>
-          <span>tú viste</span><span>vos. visteis</span>
-          <span>él vio</span><span>ellos vieron</span>
-        </div>
-      </div>
+      <div class="g-verb"><div class="inf">hablar (regelmäßig -AR)</div><div class="forms"><span>yo hablé</span><span>nos. hablamos</span><span>tú hablaste</span><span>vos. hablasteis</span><span>él habló ✱</span><span>ellos hablaron</span></div></div>
+      <div class="g-verb"><div class="inf">comer (regelmäßig -ER)</div><div class="forms"><span>yo comí</span><span>nos. comimos</span><span>tú comiste</span><span>vos. comisteis</span><span>él comió</span><span>ellos comieron</span></div></div>
+      <div class="g-verb"><div class="inf">ser / ir ⚡ (gleich!)</div><div class="forms"><span>yo fui</span><span>nos. fuimos</span><span>tú fuiste</span><span>vos. fuisteis</span><span>él fue</span><span>ellos fueron</span></div></div>
+      <div class="g-verb"><div class="inf">estar ⚡ (estuv-)</div><div class="forms"><span>yo estuve</span><span>nos. estuvimos</span><span>tú estuviste</span><span>vos. estuvisteis</span><span>él estuvo</span><span>ellos estuvieron</span></div></div>
+      <div class="g-verb"><div class="inf">tener ⚡ (tuv-)</div><div class="forms"><span>yo tuve</span><span>nos. tuvimos</span><span>tú tuviste</span><span>vos. tuvisteis</span><span>él tuvo</span><span>ellos tuvieron</span></div></div>
+      <div class="g-verb"><div class="inf">hacer ⚡ (hic-/hiz-)</div><div class="forms"><span>yo hice</span><span>nos. hicimos</span><span>tú hiciste</span><span>vos. hicisteis</span><span>él hizo</span><span>ellos hicieron</span></div></div>
+      <div class="g-verb"><div class="inf">decir ⚡ (dij-)</div><div class="forms"><span>yo dije</span><span>nos. dijimos</span><span>tú dijiste</span><span>vos. dijisteis</span><span>él dijo</span><span>ellos dijeron</span></div></div>
+      <div class="g-verb"><div class="inf">dar ⚡ (kein Akzent!)</div><div class="forms"><span>yo di</span><span>nos. dimos</span><span>tú diste</span><span>vos. disteis</span><span>él dio</span><span>ellos dieron</span></div></div>
+      <div class="g-verb"><div class="inf">poner ⚡ (pus-)</div><div class="forms"><span>yo puse</span><span>nos. pusimos</span><span>tú pusiste</span><span>vos. pusisteis</span><span>él puso</span><span>ellos pusieron</span></div></div>
+      <div class="g-verb"><div class="inf">querer ⚡ (quis-)</div><div class="forms"><span>yo quise</span><span>nos. quisimos</span><span>tú quisiste</span><span>vos. quisisteis</span><span>él quiso</span><span>ellos quisieron</span></div></div>
+      <div class="g-verb"><div class="inf">venir ⚡ (vin-)</div><div class="forms"><span>yo vine</span><span>nos. vinimos</span><span>tú viniste</span><span>vos. vinisteis</span><span>él vino</span><span>ellos vinieron</span></div></div>
+      <div class="g-verb"><div class="inf">ver ⚡ (kein Akzent!)</div><div class="forms"><span>yo vi</span><span>nos. vimos</span><span>tú viste</span><span>vos. visteis</span><span>él vio</span><span>ellos vieron</span></div></div>
     </div>
     <div class="g-notice">
-      ✱ Regelmäßige -AR/-ER/-IR Verben: Akzent auf der Endung in der 1. und 3. Person Singular (hablé / habló, comí / comió).<br>
-      ⚡ Unregelmäßige Verben: keine Akzente! (dio, vio, fue, puso, dijo …)
+      ✱ Regelmäßige Verben: Akzent auf der Endung bei yo (-é) und él/ella (-ó).<br>
+      ⚡ Unregelmäßige Verben: neuer Stamm, keine Akzente (dio, vio, fue, puso, dijo …)
     </div>
   </div>
 
-  <!-- ═══ GAME CONTAINER ═══ -->
   <div id="game"></div>
-
 </main>
 
 <script>
-// ════════════════════════════════════════════════
-// STATE
-// ════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
 var S = {
   scene: 'intro',
   pts: 0,
-  path: '',          // 'A' or 'B'
-  tries: {},         // taskKey → attempt count
-  done: {}           // taskKey → true/false (answered)
+  path: '',
+  tries: {},   // taskKey → number of wrong attempts
+  done: {}     // taskKey → true when resolved
 };
 
-var TOTAL_SCENES = 9;
+var TOTAL = 8;
 
-// ════════════════════════════════════════════════
-// SCENE DATA
-// ════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
+//  SCENE DATA
+// ═══════════════════════════════════════════════
+// Each grammar scene task has:
+//   ok        → index of correct option
+//   opts      → array of 4 options
+//   opt_hints → hint for each WRONG option (null for correct)
+//   full_conj → conjugation shown after 2nd wrong (HTML)
+//   fb_ok     → shown when correct
+//   fb_reveal → shown when answer is finally revealed (3rd wrong)
+
 var SCENES = {
 
-  // ─── INTRO ───────────────────────────────────
-  'intro': {
-    type: 'intro',
-    num: 0,
-    title: '¡La nota!',
-    sub: 'Un texto interactivo · Indefinido · apúntate 2 – Unidad 4',
-    next: 'scene1'
-  },
+  // ── INTRO ─────────────────────────────────────
+  'intro': { type:'intro', num:0, next:'scene1' },
 
-  // ─── SZENE 1 ─────────────────────────────────
+  // ── SZENE 1 (shared) ─────────────────────────
   'scene1': {
-    type: 'grammar',
-    num: 1,
-    path: '',
-    title: '¡El examen de matemáticas!',
-    story: `
-      <p>Es lunes por la tarde en el instituto de Diego. La profesora de matemáticas reparte los exámenes de la semana pasada.</p>
+    type:'grammar', num:1, path:'',
+    title:'¡El examen de matemáticas!',
+    story:`
+      <p>Es lunes por la tarde en el instituto. La profesora de matemáticas reparte los exámenes de la semana pasada.</p>
       <p>La profesora le <span class="blank-word">___</span> el examen a Diego sin decir nada especial. Cuando Diego lo vio, el corazón le <span class="blank-word">___</span> un salto.</p>
       <div class="bubble"><div class="spk">Diego (pensando):</div>"Un tres. Un tres enorme, rojo y muy claro. ¿Qué hago ahora? Mis padres van a enfadarse mucho..."</div>
       <p>Diego <span class="hl">puso</span> rápidamente la nota en su mochila para que nadie la viera.</p>`,
-    task: {
-      key: 'q1',
-      instr: '🎯 Aufgabe: Wähle die richtige Indefinido-Form für "dar" (3. Person Singular).',
-      q: 'La profesora le ___ el examen a Diego.',
-      hint: 'Tipp: "dar" ist unregelmäßig – kein Akzent bei der él/ella-Form!',
-      opts: ['dio', 'daba', 'da', 'dió'],
-      ok: 0,
-      fb_ok: '✅ <strong>Richtig!</strong> "dar" ist unregelmäßig: <em>di · diste · <strong>dio</strong> · dimos · disteis · dieron</em>. Kein Akzent bei "dio" – einsilbige unregelmäßige Formen haben keinen Akzent.',
-      fb_no: '❌ <strong>Leider falsch.</strong> "dar" ist unregelmäßig: <em>di · diste · <strong>dio</strong> · dimos · disteis · dieron</em>. Kein Akzent bei "dio"!'
+    task:{
+      key:'q1',
+      instr:'🎯 Aufgabe: Wähle die richtige Indefinido-Form für "dar" (3. Person Singular: él/ella).',
+      q:'La profesora le ___ el examen a Diego.',
+      opts:['dio','daba','da','dió'],
+      ok:0,
+      opt_hints:[
+        null,
+        'daba ist das <strong>Imperfecto</strong> – es beschreibt andauernde Zustände oder Gewohnheiten. Wir suchen das Indefinido für eine einmalige, abgeschlossene Handlung.',
+        'da ist das <strong>Präsens</strong>! Wir suchen eine Vergangenheitsform (Indefinido).',
+        'Fast! Aber <strong>unregelmäßige Verben tragen im Indefinido keinen Akzent</strong>: dar → dio, ver → vio, ir/ser → fue … Der Akzent fällt weg!'
+      ],
+      full_conj:'<strong>dar</strong> (unregelmäßig)<div class="conj-grid"><span>yo <strong>di</strong></span><span>nosotros <strong>dimos</strong></span><span>tú <strong>diste</strong></span><span>vosotros <strong>disteis</strong></span><span>él <strong>dio</strong> ← gesucht</span><span>ellos <strong>dieron</strong></span></div>',
+      fb_ok:'✅ <strong>Richtig!</strong> "dar" ist unregelmäßig: di · diste · <strong>dio</strong> · dimos · disteis · dieron. Kein Akzent – kurze unregelmäßige Formen haben keinen!',
+      fb_reveal:'Die richtige Antwort ist <strong>dio</strong>. "dar" ist unregelmäßig und trägt keinen Akzent.'
     },
-    next: 'choice1'
+    next:'choice1'
   },
 
-  // ─── CHOICE 1 ────────────────────────────────
+  // ── CHOICE 1 ──────────────────────────────────
   'choice1': {
-    type: 'choice',
-    num: 2,
-    path: '',
-    title: 'Una decisión importante',
-    story: `
-      <p>Diego camina a casa con la mochila pesada y el corazón aún más pesado. Hay una sola pregunta en su cabeza:</p>
+    type:'choice', num:2, path:'',
+    title:'Una decisión importante',
+    story:`
+      <p>Diego camina a casa con la mochila pesada y el corazón aún más pesado. En su cabeza, solo una pregunta:</p>
       <div class="bubble"><div class="spk">Diego:</div>"¿Qué hago con la nota? Mis padres siempre me preguntan cómo me fue en el colegio. ¿La escondo... o les digo la verdad?"</div>
-      <p>Sus padres trabajan mucho. Su madre es enfermera y su padre trabaja en una empresa de informática. Son estrictos, pero siempre le ayudan cuando hay un problema.</p>
+      <p>Sus padres trabajan mucho. Son estrictos, pero siempre le ayudan cuando hay un problema real.</p>
       <p><strong>¿Qué hace Diego?</strong></p>`,
-    choices: [
-      { letter: 'A', cls: 'letter-a', es: 'Esconder la nota en la mochila', de: 'Die Note in der Tasche verstecken und abwarten', next: 'sceneA1', path: 'A' },
-      { letter: 'B', cls: 'letter-b', es: 'Llamar a su padre para decirle la verdad', de: 'Den Vater anrufen und sofort die Wahrheit sagen', next: 'sceneB1', path: 'B' }
+    choices:[
+      { letter:'A', cls:'letter-a', es:'Esconder la nota en la mochila', de:'Die Note verstecken und abwarten', next:'sceneA1', path:'A' },
+      { letter:'B', cls:'letter-b', es:'Llamar a su padre para decirle la verdad', de:'Den Vater anrufen und sofort die Wahrheit sagen', next:'sceneB1', path:'B' }
     ]
   },
 
-  // ═══ PFAD A ══════════════════════════════════
+  // ════════════════════════════════════════════
+  //  PFAD A  (4 Grammatikszenen)
+  // ════════════════════════════════════════════
 
   'sceneA1': {
-    type: 'grammar',
-    num: 3,
-    path: 'A',
-    title: 'Diego esconde la nota',
-    story: `
+    type:'grammar', num:3, path:'A',
+    title:'Diego esconde la nota',
+    story:`
       <p>Diego llegó a casa y <span class="blank-word">___</span> la nota en el fondo de su mochila, debajo de todos los libros.</p>
       <p>Su madre estaba en la cocina preparando la cena.</p>
       <div class="bubble"><div class="spk">Madre:</div>"¡Diego! ¿Qué tal el día?"</div>
       <div class="bubble"><div class="spk">Diego:</div>"Bien, mamá. Normal."</div>
-      <p>Diego fue directamente a su habitación. No quería hablar. Se sentó ante su escritorio, pero no podía concentrarse. La imagen del tres rojo seguía en su mente.</p>`,
-    task: {
-      key: 'qA1',
-      instr: '🎯 Aufgabe: Wähle die richtige Indefinido-Form für "poner" (3. Person Singular).',
-      q: 'Diego ___ la nota en el fondo de su mochila.',
-      hint: 'Tipp: "poner" ist unregelmäßig – Stamm: pus-',
-      opts: ['puso', 'ponió', 'ponó', 'ponía'],
-      ok: 0,
-      fb_ok: '✅ <strong>Richtig!</strong> "poner" → <em>puse · pusiste · <strong>puso</strong> · pusimos · pusisteis · pusieron</em>. Stamm: pus- + Endungen ohne Akzent.',
-      fb_no: '❌ <strong>Leider falsch.</strong> "poner" → <em>puse · pusiste · <strong>puso</strong> · pusimos · pusisteis · pusieron</em>. Stamm: pus- (unregelmäßig!)'
+      <p>Diego fue directamente a su habitación. La imagen del tres rojo seguía en su mente y no podía concentrarse.</p>`,
+    task:{
+      key:'qA1',
+      instr:'🎯 Aufgabe: Wähle die richtige Indefinido-Form für "poner" (3. Person Singular).',
+      q:'Diego ___ la nota en el fondo de su mochila.',
+      opts:['puso','ponió','ponó','ponía'],
+      ok:0,
+      opt_hints:[
+        null,
+        '"poner" ist unregelmäßig – es benutzt <strong>nicht</strong> die reguläre -ió Endung! Der Stamm ändert sich komplett. Schau dir die Grammatik-Hilfe an.',
+        'Diese Form gibt es nicht. "poner" ist unregelmäßig – der Stamm ändert sich im Indefinido.',
+        'ponía ist das <strong>Imperfecto</strong>! Das Imperfecto beschreibt Zustände oder Gewohnheiten. Wir suchen das Indefinido für eine einmalige Handlung.'
+      ],
+      full_conj:'<strong>poner</strong> (unregelmäßig – Stamm: pus-)<div class="conj-grid"><span>yo <strong>puse</strong></span><span>nosotros <strong>pusimos</strong></span><span>tú <strong>pusiste</strong></span><span>vosotros <strong>pusisteis</strong></span><span>él <strong>puso</strong> ← gesucht</span><span>ellos <strong>pusieron</strong></span></div>',
+      fb_ok:'✅ <strong>Richtig!</strong> "poner" → Stamm: pus- → puse · pusiste · <strong>puso</strong> · pusimos · pusisteis · pusieron. Kein Akzent!',
+      fb_reveal:'Die richtige Antwort ist <strong>puso</strong>. "poner" ist unregelmäßig mit Stamm pus-.'
     },
-    next: 'sceneA2'
+    next:'sceneA2'
   },
 
   'sceneA2': {
-    type: 'grammar',
-    num: 4,
-    path: 'A',
-    title: 'La cena en silencio',
-    story: `
-      <p>A las ocho de la tarde, la familia comió juntos en el comedor. Diego puso la mesa en silencio.</p>
-      <p>Su padre llegó del trabajo cansado pero contento.</p>
+    type:'grammar', num:4, path:'A',
+    title:'La cena en silencio',
+    story:`
+      <p>A las ocho, la familia comió juntos en el comedor. Su padre llegó del trabajo cansado pero contento.</p>
       <div class="bubble"><div class="spk">Padre:</div>"¿Cómo fue el día, Diego? ¿Pasó algo interesante en el cole?"</div>
       <div class="bubble"><div class="spk">Diego:</div>"No... nada especial."</div>
       <p>Diego no <span class="blank-word">___</span> hablar del examen. <em>"No pasa nada"</em>, se dijo a sí mismo. <em>"A lo mejor no tienen que firmar la nota..."</em></p>`,
-    task: {
-      key: 'qA2',
-      instr: '🎯 Aufgabe: Wähle die richtige Indefinido-Form für "querer" (3. Person Singular).',
-      q: 'Diego no ___ hablar del examen en la cena.',
-      hint: 'Tipp: "querer" ist unregelmäßig – Stamm: quis-',
-      opts: ['quiso', 'querió', 'quisó', 'quería'],
-      ok: 0,
-      fb_ok: '✅ <strong>Richtig!</strong> "querer" → <em>quise · quisiste · <strong>quiso</strong> · quisimos · quisisteis · quisieron</em>. Stamm: quis-',
-      fb_no: '❌ <strong>Leider falsch.</strong> "querer" → <em>quise · quisiste · <strong>quiso</strong> · quisimos · quisisteis · quisieron</em>. Achtung: kein "-ió"!'
+    task:{
+      key:'qA2',
+      instr:'🎯 Aufgabe: Wähle die richtige Indefinido-Form für "querer" (3. Person Singular).',
+      q:'Diego no ___ hablar del examen en la cena.',
+      opts:['quiso','querió','quisó','quería'],
+      ok:0,
+      opt_hints:[
+        null,
+        '"querer" ist unregelmäßig – es benutzt <strong>nicht</strong> die reguläre -ió Endung. Der Stamm ändert sich zu "quis-".',
+        'Der Stamm quis- stimmt! Aber die Endung ist falsch. Schau, welche Endungen unregelmäßige Verben im Indefinido nehmen.',
+        'quería ist das <strong>Imperfecto</strong>! Das Imperfecto zeigt hier eine Einstellung in der Vergangenheit. Das Indefinido zeigt, was (nicht) getan wurde.'
+      ],
+      full_conj:'<strong>querer</strong> (unregelmäßig – Stamm: quis-)<div class="conj-grid"><span>yo <strong>quise</strong></span><span>nosotros <strong>quisimos</strong></span><span>tú <strong>quisiste</strong></span><span>vosotros <strong>quisisteis</strong></span><span>él <strong>quiso</strong> ← gesucht</span><span>ellos <strong>quisieron</strong></span></div>',
+      fb_ok:'✅ <strong>Richtig!</strong> "querer" → Stamm: quis- → quise · quisiste · <strong>quiso</strong> · quisimos · quisisteis · quisieron.',
+      fb_reveal:'Die richtige Antwort ist <strong>quiso</strong>. "querer" ist unregelmäßig mit Stamm quis-.'
     },
-    next: 'sceneA3'
+    next:'sceneA3'
   },
 
   'sceneA3': {
-    type: 'grammar',
-    num: 5,
-    path: 'A',
-    title: '¡La madre encuentra la nota!',
-    story: `
-      <p>Al día siguiente por la mañana, la madre de Diego buscaba su agenda en la mochila de Diego – él la <span class="hl">dejó</span> olvidada en el coche la semana anterior.</p>
-      <p>De repente...</p>
+    type:'grammar', num:5, path:'A',
+    title:'¡La madre encuentra la nota!',
+    story:`
+      <p>Al día siguiente, la madre de Diego buscaba algo en la mochila de Diego. De repente paró.</p>
       <div class="bubble"><div class="spk">Madre (muy seria):</div>"¡Diego! ¿Qué es esto?"</div>
-      <p>Su madre <span class="blank-word">___</span> la nota en el fondo de la mochila. La nota del examen de matemáticas. Con el tres enorme y rojo. Y con el espacio todavía vacío: <em>Firma del padre/madre</em>.</p>
+      <p>Su madre <span class="blank-word">___</span> la nota en el fondo de la mochila. La nota del examen de matemáticas. Con el tres enorme y rojo. Y con el espacio todavía vacío para la firma.</p>
       <p><em>¡Qué palo!</em> pensó Diego. <em>Todo se descubrió.</em></p>`,
-    task: {
-      key: 'qA3',
-      instr: '🎯 Aufgabe: Wähle die richtige Indefinido-Form für "encontrar" (3. Person Singular).',
-      q: 'Su madre ___ la nota en el fondo de la mochila.',
-      hint: 'Tipp: "encontrar" ist ein regelmäßiges -AR-Verb! Akzent nicht vergessen.',
-      opts: ['encontró', 'encontrió', 'encontraba', 'ha encontrado'],
-      ok: 0,
-      fb_ok: '✅ <strong>Richtig!</strong> "encontrar" ist regelmäßig: <em>encontré · encontraste · <strong>encontró</strong> · encontramos · encontrasteis · encontraron</em>. Akzent auf -ó!',
-      fb_no: '❌ <strong>Leider falsch.</strong> "encontrar" ist regelmäßig (-AR): <em>encontré · encontraste · <strong>encontró</strong>...</em> Wichtig: Akzent auf der Endung -ó!'
+    task:{
+      key:'qA3',
+      instr:'🎯 Aufgabe: Wähle die richtige Indefinido-Form für "encontrar" (3. Person Singular).',
+      q:'Su madre ___ la nota en el fondo de la mochila.',
+      opts:['encontró','encontrió','encontraba','ha encontrado'],
+      ok:0,
+      opt_hints:[
+        null,
+        '"encontrar" ist ein <strong>regelmäßiges -AR-Verb</strong>! Regelmäßige -AR-Verben nehmen die Endungen: -é, -aste, -ó, -amos, -asteis, -aron. Kein Stammwechsel!',
+        'encontraba ist das <strong>Imperfecto</strong>! Das Indefinido beschreibt einen abgeschlossenen Moment (sie findet die Note genau jetzt, einmalig).',
+        'ha encontrado ist das spanische <strong>Perfecto</strong> (presente) – für Ereignisse, die noch Bezug zur Gegenwart haben. In Erzählungen (narrativo) benutzen wir das Indefinido.'
+      ],
+      full_conj:'<strong>encontrar</strong> (regelmäßig -AR – Akzent auf der Endung!)<div class="conj-grid"><span>yo <strong>encontré</strong></span><span>nosotros <strong>encontramos</strong></span><span>tú <strong>encontraste</strong></span><span>vosotros <strong>encontrasteis</strong></span><span>él <strong>encontró</strong> ← gesucht</span><span>ellos <strong>encontraron</strong></span></div>',
+      fb_ok:'✅ <strong>Richtig!</strong> "encontrar" ist regelmäßig (-AR): encontré · encontraste · <strong>encontró</strong> · … Akzent auf -ó nicht vergessen!',
+      fb_reveal:'Die richtige Antwort ist <strong>encontró</strong>. Regelmäßiges -AR-Verb: Stamm + -ó.'
     },
-    next: 'choiceA'
+    next:'sceneA4'
   },
 
-  'choiceA': {
-    type: 'choice',
-    num: 6,
-    path: 'A',
-    title: '¡Todo se descubrió!',
-    story: `
-      <p>La madre llama al padre. Los dos están de pie frente a Diego.</p>
-      <div class="bubble"><div class="spk">Padre:</div>"Diego, siéntate. Queremos hablar contigo. ¿Por qué no nos dijiste nada del examen?"</div>
-      <p>Diego tiene el corazón en la garganta. Ahora tiene dos opciones. Y esta vez, la decisión va a marcar la diferencia.</p>`,
-    choices: [
-      { letter: 'A', cls: 'letter-a', es: '"Eso no es mío. Es de un compañero."', de: '⚠️ Eine Ausrede erfinden – noch tiefer in die Bredouille', next: 'sceneA_bad', path: 'A' },
-      { letter: 'B', cls: 'letter-b', es: '"Lo siento. Tuve miedo de decíroslo."', de: '✓ Die Wahrheit sagen – auch wenn es schwer ist', next: 'sceneA_good', path: 'A' }
-    ]
-  },
-
-  'sceneA_bad': {
-    type: 'grammar',
-    num: 7,
-    path: 'A',
-    title: 'Una mentira más…',
-    story: `
-      <p>Diego respiró hondo y <span class="blank-word">___</span> algo que sus padres nunca esperaban:</p>
-      <div class="bubble"><div class="spk">Diego:</div>"Eso no es mío. Es de un compañero que me la dio a guardar. ¡Lo juro!"</div>
-      <p>Sus padres se miraron durante tres segundos muy largos.</p>
-      <div class="bubble"><div class="spk">Madre (muy tranquila, demasiado tranquila):</div>"Diego. Aquí pone tu nombre. Y aquí está tu número de lista. No nos tomes por tontos."</div>
-      <p>Diego <span class="blank-word">___</span> inventar otra excusa... y otra más. Hasta que ya no <span class="hl">pudo</span> más y bajó la cabeza.</p>`,
-    task: {
-      key: 'qAbad',
-      instr: '🎯 Aufgabe: Wähle die richtige Indefinido-Form für "decir" (3. Person Singular).',
-      q: 'Diego ___ algo que sus padres nunca esperaban.',
-      hint: 'Tipp: "decir" ist unregelmäßig – Stamm: dij-',
-      opts: ['dijo', 'decío', 'ha dicho', 'decía'],
-      ok: 0,
-      fb_ok: '✅ <strong>Richtig!</strong> "decir" → <em>dije · dijiste · <strong>dijo</strong> · dijimos · dijisteis · dijeron</em>. Stamm: dij- (Achtung: "dijeron" – kein doppeltes "i"!)',
-      fb_no: '❌ <strong>Leider falsch.</strong> "decir" → <em>dije · dijiste · <strong>dijo</strong> · dijimos · dijisteis · dijeron</em>. Stamm: dij-'
+  'sceneA4': {
+    type:'grammar', num:6, path:'A',
+    title:'Hay que explicarlo todo',
+    story:`
+      <p>Los padres de Diego se sentaron frente a él. El silencio era incómodo.</p>
+      <div class="bubble"><div class="spk">Padre:</div>"Diego, cuéntanos exactamente lo que pasó."</div>
+      <p>Diego <span class="blank-word">___</span> que respirar hondo tres veces antes de poder hablar. Luego lo contó todo: el examen difícil, el miedo, la nota escondida.</p>
+      <div class="bubble"><div class="spk">Madre:</div>"Estamos decepcionados de que lo escondieras. Pero bien que ahora lo dices. Juntos buscamos una solución."</div>
+      <p>No <span class="hl">fue</span> fácil, pero Diego <span class="hl">sintió</span> un alivio enorme al final.</p>`,
+    task:{
+      key:'qA4',
+      instr:'🎯 Aufgabe: Wähle die richtige Indefinido-Form für "tener" (3. Person Singular).',
+      q:'Diego ___ que respirar hondo antes de poder hablar.',
+      opts:['tuvo','tenió','tenía','tiene'],
+      ok:0,
+      opt_hints:[
+        null,
+        '"tener" ist unregelmäßig – es benutzt <strong>nicht</strong> die reguläre -ió Endung! Der Stamm ändert sich zu "tuv-".',
+        'tenía ist das <strong>Imperfecto</strong>! Das Imperfecto würde hier einen andauernden Zustand zeigen. Das Indefinido zeigt: Diego musste einmalig tief durchatmen – abgeschlossene Handlung.',
+        'tiene ist das <strong>Präsens</strong>! Wir erzählen eine Geschichte in der Vergangenheit.'
+      ],
+      full_conj:'<strong>tener</strong> (unregelmäßig – Stamm: tuv-)<div class="conj-grid"><span>yo <strong>tuve</strong></span><span>nosotros <strong>tuvimos</strong></span><span>tú <strong>tuviste</strong></span><span>vosotros <strong>tuvisteis</strong></span><span>él <strong>tuvo</strong> ← gesucht</span><span>ellos <strong>tuvieron</strong></span></div>',
+      fb_ok:'✅ <strong>Richtig!</strong> "tener" → Stamm: tuv- → tuve · tuviste · <strong>tuvo</strong> · tuvimos · tuvisteis · tuvieron.',
+      fb_reveal:'Die richtige Antwort ist <strong>tuvo</strong>. "tener" ist unregelmäßig mit Stamm tuv-.'
     },
-    next: 'ending_bad'
+    next:'ending_a'
   },
 
-  'sceneA_good': {
-    type: 'grammar',
-    num: 7,
-    path: 'A',
-    title: 'La verdad, por fin',
-    story: `
-      <p>Diego respiró hondo. Era difícil, pero <span class="blank-word">___</span> la verdad a sus padres.</p>
-      <div class="bubble"><div class="spk">Diego:</div>"Lo siento mucho. <span class="hl">Tuve</span> miedo de decíroslo. Sabía que os ibais a enfadar. El examen <span class="hl">fue</span> muy difícil y no estudié lo suficiente. Lo siento."</div>
-      <p>El padre <span class="blank-word">___</span> profundo y se sentó al lado de Diego.</p>
-      <div class="bubble"><div class="spk">Padre:</div>"Bien. Gracias por decírnoslo. Ahora vamos a buscar una solución juntos."</div>`,
-    task: {
-      key: 'qAgood',
-      instr: '🎯 Aufgabe: Wähle die richtige Indefinido-Form für "decir" (3. Person Singular).',
-      q: 'Diego ___ la verdad a sus padres.',
-      hint: 'Stamm: dij-',
-      opts: ['dijo', 'decío', 'decía', 'ha dicho'],
-      ok: 0,
-      fb_ok: '✅ <strong>Richtig!</strong> "decir" → <em>dije · dijiste · <strong>dijo</strong> · dijimos · dijisteis · dijeron</em>. Stamm: dij-',
-      fb_no: '❌ <strong>Leider falsch.</strong> "decir" → <em>dije · dijiste · <strong>dijo</strong> …</em> Stamm: dij-'
-    },
-    next: 'ending_good'
-  },
-
-  // ═══ PFAD B ══════════════════════════════════
+  // ════════════════════════════════════════════
+  //  PFAD B  (4 Grammatikszenen)
+  // ════════════════════════════════════════════
 
   'sceneB1': {
-    type: 'grammar',
-    num: 3,
-    path: 'B',
-    title: 'Diego llama a su padre',
-    story: `
-      <p>Diego sacó el móvil del bolsillo. <em>Voy a llamar a papá ahora mismo</em>, pensó. <em>Mejor decírselo cuanto antes.</em></p>
+    type:'grammar', num:3, path:'B',
+    title:'Diego llama a su padre',
+    story:`
+      <p>Diego sacó el móvil del bolsillo. <em>Voy a llamar a papá ahora mismo.</em></p>
       <p>Su padre <span class="blank-word">___</span> al teléfono enseguida.</p>
       <div class="bubble"><div class="spk">Padre:</div>"¿Diego? ¿Qué pasa, hijo?"</div>
       <div class="bubble"><div class="spk">Diego:</div>"Papá... <span class="hl">tuve</span> un mal resultado en el examen de mates. Un tres. Lo siento mucho."</div>
-      <p>Diego le <span class="blank-word">___</span> todo a su padre: el examen difícil, que no estudió bien, que tenía miedo de decírselo.</p>`,
-    task: {
-      key: 'qB1',
-      instr: '🎯 Aufgabe: Wähle die richtige Indefinido-Form für "decir" (3. Person Singular).',
-      q: 'Diego le ___ todo a su padre por teléfono.',
-      hint: 'Tipp: "decir" ist unregelmäßig – Stamm: dij-',
-      opts: ['dijo', 'decío', 'decia', 'dice'],
-      ok: 0,
-      fb_ok: '✅ <strong>Richtig!</strong> "decir" → <em>dije · dijiste · <strong>dijo</strong> · dijimos · dijisteis · dijeron</em>. Stamm: dij-',
-      fb_no: '❌ <strong>Leider falsch.</strong> "decir" → <em>dije · dijiste · <strong>dijo</strong> …</em> Achtung: kein "-ió" bei unregelmäßigen Verben!'
+      <p>Diego le <span class="blank-word">___</span> todo a su padre: el examen difícil, que no estudió bien, que tenía miedo.</p>`,
+    task:{
+      key:'qB1',
+      instr:'🎯 Aufgabe: Wähle die richtige Indefinido-Form für "decir" (3. Person Singular).',
+      q:'Diego le ___ todo a su padre por teléfono.',
+      opts:['dijo','decío','decia','dice'],
+      ok:0,
+      opt_hints:[
+        null,
+        '"decir" ist unregelmäßig – kein "-ió"! Der Stamm ändert sich zu "dij-". Unregelmäßige Verben nehmen andere Endungen.',
+        'decía wäre das <strong>Imperfecto</strong> – beachte die Schreibung: mit Akzent auf "í". Das Indefinido (dijo) hat keinen Akzent.',
+        'dice ist das <strong>Präsens</strong>! Wir suchen eine abgeschlossene Handlung in der Vergangenheit.'
+      ],
+      full_conj:'<strong>decir</strong> (unregelmäßig – Stamm: dij-)<div class="conj-grid"><span>yo <strong>dije</strong></span><span>nosotros <strong>dijimos</strong></span><span>tú <strong>dijiste</strong></span><span>vosotros <strong>dijisteis</strong></span><span>él <strong>dijo</strong> ← gesucht</span><span>ellos <strong>dijeron</strong></span></div>',
+      fb_ok:'✅ <strong>Richtig!</strong> "decir" → Stamm: dij- → dije · dijiste · <strong>dijo</strong> · dijimos · dijisteis · dijeron. Achtung: "dijeron" ohne doppeltes i!',
+      fb_reveal:'Die richtige Antwort ist <strong>dijo</strong>. "decir" ist unregelmäßig mit Stamm dij-.'
     },
-    next: 'sceneB2'
+    next:'sceneB2'
   },
 
   'sceneB2': {
-    type: 'grammar',
-    num: 4,
-    path: 'B',
-    title: 'El padre llega antes a casa',
-    story: `
-      <p>El padre <span class="blank-word">___</span> a casa más pronto que de costumbre. Cuando entró, <span class="blank-word">___</span> un poco serio, pero también tranquilo.</p>
+    type:'grammar', num:4, path:'B',
+    title:'El padre llega antes a casa',
+    story:`
+      <p>El padre <span class="blank-word">___</span> a casa más pronto que de costumbre. Cuando entró, estaba un poco serio, pero también tranquilo.</p>
       <p>Los tres se sentaron en el salón.</p>
       <div class="bubble"><div class="spk">Padre:</div>"Diego, me alegra que me hayas llamado. Eso fue lo correcto. Cuéntame con detalle: ¿qué pasó exactamente?"</div>
       <p>El padre escuchó con mucha calma todo lo que Diego le contó.</p>`,
-    task: {
-      key: 'qB2',
-      instr: '🎯 Aufgabe: Wähle die richtige Indefinido-Form für "venir" (3. Person Singular).',
-      q: 'El padre ___ a casa más pronto que de costumbre.',
-      hint: 'Tipp: "venir" ist unregelmäßig – Stamm: vin-',
-      opts: ['vino', 'venió', 'venía', 'viene'],
-      ok: 0,
-      fb_ok: '✅ <strong>Richtig!</strong> "venir" → <em>vine · viniste · <strong>vino</strong> · vinimos · vinisteis · vinieron</em>. Stamm: vin-',
-      fb_no: '❌ <strong>Leider falsch.</strong> "venir" → <em>vine · viniste · <strong>vino</strong> · vinimos · vinisteis · vinieron</em>. Stamm: vin-'
+    task:{
+      key:'qB2',
+      instr:'🎯 Aufgabe: Wähle die richtige Indefinido-Form für "venir" (3. Person Singular).',
+      q:'El padre ___ a casa más pronto que de costumbre.',
+      opts:['vino','venió','venía','viene'],
+      ok:0,
+      opt_hints:[
+        null,
+        '"venir" ist unregelmäßig – es benutzt <strong>nicht</strong> die -ió Endung! Der Stamm ändert sich zu "vin-".',
+        'venía ist das <strong>Imperfecto</strong> – es würde eine Gewohnheit zeigen ("er pflegte zu kommen"). Das Indefinido zeigt: er kam einmalig früher nach Hause.',
+        'viene ist das <strong>Präsens</strong>! Wir suchen Indefinido.'
+      ],
+      full_conj:'<strong>venir</strong> (unregelmäßig – Stamm: vin-)<div class="conj-grid"><span>yo <strong>vine</strong></span><span>nosotros <strong>vinimos</strong></span><span>tú <strong>viniste</strong></span><span>vosotros <strong>vinisteis</strong></span><span>él <strong>vino</strong> ← gesucht</span><span>ellos <strong>vinieron</strong></span></div>',
+      fb_ok:'✅ <strong>Richtig!</strong> "venir" → Stamm: vin- → vine · viniste · <strong>vino</strong> · vinimos · vinisteis · vinieron.',
+      fb_reveal:'Die richtige Antwort ist <strong>vino</strong>. "venir" ist unregelmäßig mit Stamm vin-.'
     },
-    next: 'sceneB3'
+    next:'sceneB3'
   },
 
   'sceneB3': {
-    type: 'grammar',
-    num: 5,
-    path: 'B',
-    title: 'Un plan para mejorar',
-    story: `
+    type:'grammar', num:5, path:'B',
+    title:'Un plan para mejorar',
+    story:`
       <p>Los tres <span class="blank-word">___</span> juntos un plan para mejorar las notas de Diego.</p>
-      <div class="bubble"><div class="spk">Madre:</div>"Desde hoy: nada de móvil hasta terminar los deberes. ¿De acuerdo?"</div>
-      <div class="bubble"><div class="spk">Padre:</div>"Y el próximo fin de semana repasamos matemáticas juntos. El profesor me puede decir exactamente qué hay que practicar."</div>
-      <div class="bubble"><div class="spk">Diego:</div>"Vale. Y... gracias por no enfadaros demasiado."</div>
-      <p>Diego <span class="hl">se sintió</span> mucho mejor. La verdad había sido difícil de decir, pero sin duda <span class="blank-word">___</span> la mejor decisión.</p>`,
-    task: {
-      key: 'qB3',
-      instr: '🎯 Aufgabe: Wähle die richtige Indefinido-Form für "hacer" (3. Person Plural – ellos).',
-      q: 'Los tres ___ juntos un plan para mejorar las notas de Diego.',
-      hint: 'Tipp: "hacer" ist unregelmäßig! él→hizo, aber ellos→?',
-      opts: ['hicieron', 'hacieron', 'hacían', 'han hecho'],
-      ok: 0,
-      fb_ok: '✅ <strong>Richtig!</strong> "hacer" → <em>hice · hiciste · hizo · hicimos · hicisteis · <strong>hicieron</strong></em>. Achtung: "él hizo" (z vor -o), aber "ellos hicieron" (c bleibt)! "hacieron" ist falsch.',
-      fb_no: '❌ <strong>Leider falsch.</strong> "hacer" → <em>hice · hiciste · hizo · hicimos · hicisteis · <strong>hicieron</strong></em>. "hacieron" gibt es nicht – das Indefinido ist unregelmäßig!'
+      <div class="bubble"><div class="spk">Madre:</div>"Desde hoy: nada de móvil hasta terminar los deberes."</div>
+      <div class="bubble"><div class="spk">Padre:</div>"Y el próximo fin de semana repasamos matemáticas juntos."</div>
+      <div class="bubble"><div class="spk">Diego:</div>"Vale. Y... gracias por escucharme."</div>`,
+    task:{
+      key:'qB3',
+      instr:'🎯 Aufgabe: Wähle die richtige Indefinido-Form für "hacer" (3. Person Plural: ellos).',
+      q:'Los tres ___ juntos un plan para mejorar las notas de Diego.',
+      opts:['hicieron','hacieron','hacían','han hecho'],
+      ok:0,
+      opt_hints:[
+        null,
+        '"hacer" ist unregelmäßig! Der Stamm ändert sich zu "hic-". <strong>"hacieron" gibt es nicht</strong> – das wäre ein regelmäßiges Verb.',
+        'hacían ist das <strong>Imperfecto Plural</strong> – würde eine Gewohnheit zeigen. Das Indefinido zeigt: der Plan wurde einmalig, abgeschlossen erstellt.',
+        'han hecho ist das <strong>Perfecto</strong> – für vergangene Handlungen mit Bezug zur Gegenwart. In Erzählungen benutzen wir das Indefinido.'
+      ],
+      full_conj:'<strong>hacer</strong> (unregelmäßig – Stamm: hic-/hiz-)<div class="conj-grid"><span>yo <strong>hice</strong></span><span>nosotros <strong>hicimos</strong></span><span>tú <strong>hiciste</strong></span><span>vosotros <strong>hicisteis</strong></span><span>él <strong>hizo</strong> (z vor -o!)</span><span>ellos <strong>hicieron</strong> ← gesucht</span></div>',
+      fb_ok:'✅ <strong>Richtig!</strong> "hacer" → hice · hiciste · hizo · hicimos · hicisteis · <strong>hicieron</strong>. Beachte: él→hizo (z vor -o), ellos→hicieron (c bleibt)!',
+      fb_reveal:'Die richtige Antwort ist <strong>hicieron</strong>. "hacer" ist unregelmäßig – "hacieron" existiert nicht!'
     },
-    next: 'ending_good'
+    next:'sceneB4'
   },
 
-  // ═══ ENDINGS ═════════════════════════════════
+  'sceneB4': {
+    type:'grammar', num:6, path:'B',
+    title:'El ambiente cambia',
+    story:`
+      <p>Después de la conversación, el ambiente en casa <span class="blank-word">___</span> mucho mejor. La madre preparó la cena cantando. El padre le <span class="hl">dio</span> un abrazo a Diego antes de salir al trabajo al día siguiente.</p>
+      <div class="bubble"><div class="spk">Diego:</div>"Oye, papá... gracias."</div>
+      <div class="bubble"><div class="spk">Padre:</div>"Claro, hijo. Para eso estamos. Pero la próxima vez: antes."</div>
+      <p>Diego <span class="hl">tuvo</span> suerte de tener unos padres así. Y también aprendió algo importante sobre sí mismo.</p>`,
+    task:{
+      key:'qB4',
+      instr:'🎯 Aufgabe: Wähle die richtige Indefinido-Form für "estar" (3. Person Singular).',
+      q:'El ambiente en casa ___ mucho mejor después de la conversación.',
+      opts:['estuvo','estaba','estuvió','está'],
+      ok:0,
+      opt_hints:[
+        null,
+        'estaba ist das <strong>Imperfecto</strong> – würde einen andauernden Zustand beschreiben ("es war ruhig, immer wieder"). Das Indefinido zeigt hier eine abgeschlossene Veränderung: die Stimmung wurde besser (Resultat einer Handlung).',
+        '"estar" ist unregelmäßig – es benutzt <strong>nicht</strong> die -ió Endung! Der Stamm ändert sich zu "estuv-".',
+        'está ist das <strong>Präsens</strong>! Wir erzählen in der Vergangenheit.'
+      ],
+      full_conj:'<strong>estar</strong> (unregelmäßig – Stamm: estuv-)<div class="conj-grid"><span>yo <strong>estuve</strong></span><span>nosotros <strong>estuvimos</strong></span><span>tú <strong>estuviste</strong></span><span>vosotros <strong>estuvisteis</strong></span><span>él <strong>estuvo</strong> ← gesucht</span><span>ellos <strong>estuvieron</strong></span></div>',
+      fb_ok:'✅ <strong>Richtig!</strong> "estar" → Stamm: estuv- → estuve · estuviste · <strong>estuvo</strong> · estuvimos · estuvisteis · estuvieron.',
+      fb_reveal:'Die richtige Antwort ist <strong>estuvo</strong>. "estar" ist unregelmäßig mit Stamm estuv-.'
+    },
+    next:'ending_good'
+  },
 
-  'ending_bad': {
-    type: 'ending',
-    mood: 'bad',
-    num: 8,
-    path: 'A',
-    title: '¡Mentir empeora todo!',
-    icon: '😞',
-    body: 'Diego siguió mintiendo y la situación empeoró mucho. Sus padres perdieron la confianza en él, y además tuvo que quedarse sin móvil durante un mes entero. La nota del examen siguió siendo un tres – y ahora había además un problema de confianza en la familia. A veces, la verdad es difícil – pero siempre es mejor que una mentira.',
-    quote: '"No pasa nada" – Leider doch!',
-    actions: [
-      { label: '🔄 Noch mal (ab der Entscheidung)', fn: "goTo('choice1')" },
-      { label: '📊 Zur Zusammenfassung', fn: "goTo('summary')", cls: 'secondary' }
-    ]
+  // ── ENDINGS ────────────────────────────────────
+  'ending_a': {
+    type:'ending', mood:'so-so', num:7, path:'A',
+    title:'La verdad llega tarde... pero llega',
+    icon:'😐',
+    body:'Diego tuvo que confesar todo porque le pillaron. Sus padres estuvieron decepcionados de que escondiera la nota, pero al final le ayudaron de todas formas. La confianza tardará un tiempo en recuperarse – pero el primer paso está dado.',
+    quote:'"No pasa nada" – depende de cómo afrontas la situación.',
+    actions:[ { label:'📊 Zur Zusammenfassung →', fn:"goTo('summary')", cls:'green' } ]
   },
 
   'ending_good': {
-    type: 'ending',
-    mood: 'good',
-    num: 8,
-    path: '',
-    title: '¡La verdad siempre gana!',
-    icon: '🎉',
-    body: 'Diego fue valiente y dijo la verdad. Sus padres estuvieron un poco enfadados al principio, pero al final todos hicieron un plan juntos. Diego aprendió que sus padres están ahí para ayudarle – y que la confianza vale mucho más que una nota perfecta.',
-    quote: '"No pasa nada" – ¡Porque juntos todo es más fácil!',
-    actions: [
-      { label: '📊 Zur Zusammenfassung →', fn: "goTo('summary')", cls: 'green' }
-    ]
+    type:'ending', mood:'good', num:7, path:'B',
+    title:'¡La verdad siempre gana!',
+    icon:'🎉',
+    body:'Diego fue valiente y dijo la verdad desde el principio. Sus padres estuvieron un poco enfadados, pero al final todos hicieron un plan juntos. Diego aprendió que sus padres están ahí para ayudarle – y que la confianza vale mucho más que una nota.',
+    quote:'"No pasa nada" – ¡Porque juntos todo es más fácil!',
+    actions:[ { label:'📊 Zur Zusammenfassung →', fn:"goTo('summary')", cls:'green' } ]
   },
 
-  // ─── SUMMARY ─────────────────────────────────
-  'summary': { type: 'summary', num: 9 },
-
-  // ─── REFLEXION ───────────────────────────────
-  'reflexion': { type: 'reflexion', num: 9 }
+  // ── SUMMARY + REFLEXION ───────────────────────
+  'summary':   { type:'summary',   num:8 },
+  'reflexion': { type:'reflexion', num:8 }
 };
 
-// ════════════════════════════════════════════════
-// HELPERS
-// ════════════════════════════════════════════════
-function toggleGrammar() {
-  document.getElementById('grammar-panel').classList.toggle('open');
-}
-
-function updateHUD() {
-  var sc = SCENES[S.scene] || {};
-  var num = sc.num || 0;
-  document.getElementById('pts-display').textContent = S.pts + ' Pkt.';
-  document.getElementById('scene-label').textContent = 'Szene ' + num + ' / ' + TOTAL_SCENES;
-  document.getElementById('prog-bar').style.width = Math.round((num / TOTAL_SCENES) * 100) + '%';
-}
-
+// ═══════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════
 function goTo(id) {
   var sc = SCENES[id];
   if (!sc) return;
@@ -1026,67 +628,92 @@ function choiceGo(path, nextId) {
   goTo(nextId);
 }
 
-function checkQ(taskKey, chosen, correctIdx, sceneId) {
+function updateHUD() {
+  var sc = SCENES[S.scene] || {};
+  var num = sc.num || 0;
+  document.getElementById('pts-display').textContent = S.pts + ' Pkt.';
+  document.getElementById('scene-label').textContent = 'Szene ' + num + ' / ' + TOTAL;
+  document.getElementById('prog-bar').style.width = Math.round((num / TOTAL) * 100) + '%';
+}
+
+function toggleGrammar() {
+  document.getElementById('grammar-panel').classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════
+//  ANSWER CHECKING  (3-level hint system)
+// ═══════════════════════════════════════════════
+function checkQ(taskKey, chosenIdx, sid) {
   if (S.done[taskKey]) return;
-  var sc = SCENES[sceneId];
+  var sc = SCENES[sid];
+  if (!sc || !sc.task) return;
   var task = sc.task;
-  var isOk = (chosen === correctIdx);
+  var isOk = (chosenIdx === task.ok);
 
   if (!S.tries[taskKey]) S.tries[taskKey] = 0;
 
-  var buttons = document.querySelectorAll('.opt-btn');
-  buttons[chosen].disabled = true;
+  // Mark chosen button as wrong (or correct)
+  var btns = document.querySelectorAll('#opts-' + sid + ' .opt-btn');
+  btns[chosenIdx].disabled = true;
 
   if (isOk) {
-    var pts = S.tries[taskKey] === 0 ? 10 : 5;
+    // ── CORRECT ──────────────────────────────
+    var pts = S.tries[taskKey] === 0 ? 10 : S.tries[taskKey] === 1 ? 7 : 4;
     S.pts += pts;
     S.done[taskKey] = true;
     updateHUD();
-    buttons[chosen].classList.add('correct');
-    buttons.forEach(function(b) { b.disabled = true; });
-    showFeedback(true, task.fb_ok + (S.tries[taskKey] > 0 ? ' <em>(+5 Pkt. – zweiter Versuch)</em>' : ' <em>(+10 Pkt.)</em>'), sceneId);
-    document.getElementById('next-btn-' + sceneId).classList.add('show');
+
+    btns.forEach(function(b, i) {
+      b.disabled = true;
+      if (i === task.ok) b.classList.add('correct');
+    });
+    setHint(sid, 'ok', task.fb_ok + ' <span style="color:#388E3C;font-style:italic">(+' + pts + ' Pkt.)</span>');
+    document.getElementById('next-btn-' + sid).classList.add('show');
+
   } else {
+    // ── WRONG ────────────────────────────────
+    btns[chosenIdx].classList.add('wrong');
     S.tries[taskKey]++;
-    buttons[chosen].classList.add('wrong');
-    if (S.tries[taskKey] >= 2) {
-      // After 2 wrong: show correct, allow moving on
-      S.done[taskKey] = true;
-      buttons.forEach(function(b, i) {
-        b.disabled = true;
-        if (i === correctIdx) b.classList.add('correct');
-      });
-      showFeedback(false, task.fb_no, sceneId);
-      document.getElementById('next-btn-' + sceneId).classList.add('show');
+
+    if (S.tries[taskKey] === 1) {
+      // 1st wrong → targeted tip
+      var tip = task.opt_hints[chosenIdx] || 'Schau dir die Grammatik-Hilfe oben an!';
+      setHint(sid, 'tip', '💡 <strong>Tipp:</strong> ' + tip);
+
+    } else if (S.tries[taskKey] === 2) {
+      // 2nd wrong → full conjugation
+      setHint(sid, 'conj', '📚 <strong>Schau dir die vollständige Konjugation an:</strong><br>' + task.full_conj);
+
     } else {
-      showFeedback(false, task.fb_no + ' <em>– Noch ein Versuch!</em>', sceneId);
+      // 3rd wrong → reveal answer, allow moving on
+      S.done[taskKey] = true;
+      btns.forEach(function(b, i) {
+        b.disabled = true;
+        if (i === task.ok) b.classList.add('correct');
+      });
+      setHint(sid, 'nope', '❌ ' + task.fb_reveal + ' Kein Punkt für diese Aufgabe.');
+      document.getElementById('next-btn-' + sid).classList.add('show');
     }
   }
 }
 
-function showFeedback(ok, html, sceneId) {
-  var el = document.getElementById('fb-' + sceneId);
+function setHint(sid, type, html) {
+  var el = document.getElementById('hint-' + sid);
   if (!el) return;
-  el.className = 'feedback show ' + (ok ? 'ok' : 'nope');
+  el.className = 'hint ' + type + ' show';
   el.innerHTML = html;
 }
 
-function pathChip(path) {
-  if (path === 'A') return '<span class="path-chip chip-a">Pfad A</span>';
-  if (path === 'B') return '<span class="path-chip chip-b">Pfad B</span>';
-  return '';
-}
-
-// ════════════════════════════════════════════════
-// RENDERERS
-// ════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
+//  RENDERERS
+// ═══════════════════════════════════════════════
 function render(id) {
   var sc = SCENES[id];
   if (!sc) return;
   var g = document.getElementById('game');
-  switch(sc.type) {
+  switch (sc.type) {
     case 'intro':    g.innerHTML = rIntro(sc); break;
-    case 'grammar':  g.innerHTML = rGrammar(sc); break;
+    case 'grammar':  g.innerHTML = rGrammar(sc, id); break;
     case 'choice':   g.innerHTML = rChoice(sc); break;
     case 'ending':   g.innerHTML = rEnding(sc); break;
     case 'summary':  g.innerHTML = rSummary(); break;
@@ -1094,227 +721,121 @@ function render(id) {
   }
 }
 
-function rIntro(sc) {
-  return '<div class="card"><div class="card-head"><div class="card-tag">Introducción</div><div class="card-title">' + sc.title + '</div><div style="opacity:.8;font-size:.9rem;margin-top:4px">' + sc.sub + '</div></div><div class="card-body"><div class="intro-center"><div class="intro-icon">😬 📝</div><p class="intro-desc">Diego hat eine schlechte Note bekommen. Was soll er tun? Begleite ihn durch einen dramatischen Nachmittag – und wende dabei das <strong>Indefinido</strong> an!</p><div class="intro-rules"><strong>📋 So funktioniert das Spiel:</strong>Lies die Geschichte auf Spanisch<br>Klicke auf die richtige Verbform<br>Verdiene Punkte bei jeder Antwort<br>Deine Entscheidungen beeinflussen das Ende!</div><button class="btn-next show" onclick="goTo(\'' + sc.next + '\')">¡Empezamos! →</button></div></div></div>';
+function chip(path) {
+  if (path === 'A') return '<span class="path-chip chip-a">Pfad A</span>';
+  if (path === 'B') return '<span class="path-chip chip-b">Pfad B</span>';
+  return '';
 }
 
-function rGrammar(sc) {
-  var task = sc.task;
-  var key = task.key;
-  var already = S.done[key];
-  var html = '';
+function rIntro(sc) {
+  return '<div class="card"><div class="card-head"><div class="card-tag">Introducción</div><div class="card-title">¡La nota!</div><div style="opacity:.8;font-size:.9rem;margin-top:4px">Un texto interactivo · Indefinido · apúntate 2 – Unidad 4</div></div><div class="card-body"><div class="intro-center"><div class="intro-icon">😬 📝</div><p style="font-size:1.02rem;line-height:1.8;margin-bottom:20px;max-width:500px;margin-left:auto;margin-right:auto">Diego hat eine schlechte Note bekommen. Was soll er tun? Begleite ihn durch einen aufregenden Nachmittag – und wende dabei das <strong>Indefinido</strong> an!</p><div class="intro-rules"><strong>📋 Spielregeln:</strong>Lies die Geschichte auf Spanisch<br>Klicke auf die richtige Verbform<br>Bei Fehlern bekommst du schrittweise Hinweise<br>Deine Entscheidung am Anfang beeinflusst das Ende!</div><div class="hint-legend" style="justify-content:center;margin:14px 0"><div class="hl-item"><div class="hl-dot hl-tip"></div><span>1. Fehler: gezielter Tipp</span></div><div class="hl-item"><div class="hl-dot hl-conj"></div><span>2. Fehler: Konjugationstabelle</span></div><div class="hl-item"><div class="hl-dot hl-ok"></div><span>Richtig: Erklärung</span></div></div><button class="btn-next show" onclick="goTo(\'scene1\')">¡Empezamos! →</button></div></div></div>';
+}
 
-  // story
-  html += '<div class="card">';
-  html += '<div class="card-head"><div class="card-tag">Szene ' + sc.num + ' ' + pathChip(sc.path) + '</div><div class="card-title">' + sc.title + '</div></div>';
+function rGrammar(sc, sid) {
+  var task = sc.task;
+  var already = S.done[task.key];
+  var html = '<div class="card">';
+  html += '<div class="card-head"><div class="card-tag">Szene ' + sc.num + ' ' + chip(sc.path) + '</div><div class="card-title">' + sc.title + '</div></div>';
   html += '<div class="card-body">';
   html += '<div class="story">' + sc.story + '</div>';
   html += '<div class="task-section">';
   html += '<div class="task-instr">' + task.instr + '</div>';
   html += '<div class="task-q">' + task.q.replace('___', '<span class="gap">___</span>') + '</div>';
-  html += '<div class="task-hint">' + task.hint + '</div>';
+  html += '<div class="opts-grid" id="opts-' + sid + '">';
 
-  // options
-  html += '<div class="opts-grid">';
   task.opts.forEach(function(opt, i) {
     var cls = 'opt-btn';
-    var disabled = '';
+    var dis = '';
     if (already) {
-      disabled = 'disabled';
+      dis = 'disabled';
       if (i === task.ok) cls += ' correct';
     }
-    html += '<button class="' + cls + '" ' + disabled + ' onclick="checkQ(\'' + key + '\',' + i + ',' + task.ok + ',\'' + sc.id_ref + '\')">' + opt + '</button>';
+    html += '<button class="' + cls + '" ' + dis + ' onclick="checkQ(\'' + task.key + '\',' + i + ',\'' + sid + '\')">' + opt + '</button>';
   });
+
   html += '</div>';
-
-  // feedback
-  var fbHtml = '';
   if (already) {
-    fbHtml = '<div class="feedback show ok">' + task.fb_ok + '</div>';
+    html += '<div class="hint ok show">' + task.fb_ok + '</div>';
   } else {
-    fbHtml = '<div class="feedback" id="fb-' + sc.title.replace(/[^a-z]/gi,'') + '"></div>';
+    html += '<div class="hint" id="hint-' + sid + '"></div>';
   }
-
-  html += fbHtml;
-  var nxtCls = already ? 'btn-next show' : 'btn-next';
-  html += '<button class="' + nxtCls + '" id="next-btn-' + sc.title.replace(/[^a-z]/gi,'') + '" onclick="goTo(\'' + sc.next + '\')">Weiter →</button>';
+  var nCls = already ? 'btn-next show' : 'btn-next';
+  html += '<button class="' + nCls + '" id="next-btn-' + sid + '" onclick="goTo(\'' + sc.next + '\')">Weiter →</button>';
   html += '</div></div></div>';
   return html;
 }
 
 function rChoice(sc) {
-  var choicesHtml = sc.choices.map(function(c) {
+  var ch = sc.choices.map(function(c) {
     return '<div class="choice-item" onclick="choiceGo(\'' + c.path + '\',\'' + c.next + '\')">' +
       '<div class="choice-letter ' + c.cls + '">' + c.letter + '</div>' +
       '<div class="choice-text"><div class="choice-es">' + c.es + '</div><div class="choice-de">' + c.de + '</div></div>' +
       '</div>';
   }).join('');
-  return '<div class="card"><div class="card-head choice-head"><div class="card-tag">Entscheidung · Szene ' + sc.num + ' ' + pathChip(sc.path) + '</div><div class="card-title">' + sc.title + '</div></div><div class="card-body"><div class="story">' + sc.story + '</div><div class="choices">' + choicesHtml + '</div></div></div>';
+  return '<div class="card"><div class="card-head choice-head"><div class="card-tag">Entscheidung · Szene ' + sc.num + ' ' + chip(sc.path) + '</div><div class="card-title">' + sc.title + '</div></div><div class="card-body"><div class="story">' + sc.story + '</div><div class="choices">' + ch + '</div></div></div>';
 }
 
 function rEnding(sc) {
-  var actHtml = sc.actions.map(function(a) {
+  var acts = sc.actions.map(function(a) {
     return '<button class="btn-action ' + (a.cls||'') + '" onclick="' + a.fn + '">' + a.label + '</button>';
   }).join('');
-  var headCls = sc.mood === 'good' ? 'card-head good' : 'card-head bad';
-  return '<div class="card"><div class="' + headCls + '"><div class="card-tag">Szene ' + sc.num + ' · Ende ' + pathChip(sc.path) + '</div><div class="card-title">' + sc.title + '</div></div><div class="card-body"><div class="ending-center"><div class="ending-icon">' + sc.icon + '</div><div class="ending-body">' + sc.body + '</div><p style="font-weight:700;font-style:italic;margin-bottom:20px;color:' + (sc.mood==='good'?'var(--success-border)':'var(--error)') + '">' + sc.quote + '</p><div>' + actHtml + '</div></div></div></div>';
+  var hcls = sc.mood === 'good' ? 'card-head good' : 'card-head so-so';
+  return '<div class="card"><div class="' + hcls + '"><div class="card-tag">Szene ' + sc.num + ' · Ende ' + chip(sc.path) + '</div><div class="card-title">' + sc.title + '</div></div><div class="card-body"><div class="ending-center"><div class="ending-icon">' + sc.icon + '</div><div class="ending-body">' + sc.body + '</div><p style="font-weight:700;font-style:italic;margin-bottom:20px;color:' + (sc.mood==='good'?'var(--success-border)':'#E65100') + '">' + sc.quote + '</p>' + acts + '</div></div></div>';
 }
 
 function rSummary() {
-  var max = 60;
-  var got = Math.min(S.pts, max);
-  var pct = Math.round((got/max)*100);
-  var grade = pct >= 90 ? '⭐⭐⭐ Ausgezeichnet!' : pct >= 70 ? '⭐⭐ Gut gemacht!' : pct >= 50 ? '⭐ Weiter üben!' : '📚 Nochmal anschauen!';
-
-  return '<div class="score-banner"><div class="score-num">' + S.pts + ' Pkt.</div><div class="score-sub">' + grade + '</div></div>' +
-  '<div class="card"><div class="card-head"><div class="card-tag">Szene 9</div><div class="card-title">Zusammenfassung: Indefinido</div></div><div class="card-body">' +
-  '<div class="summary-section">' +
-  '<div class="summary-head">📚 Das Indefinido – Wichtige Formen</div>' +
-  '<p style="font-size:.93rem;color:var(--text-muted);margin-bottom:14px">Das <strong>Indefinido</strong> (Pretérito Indefinido) beschreibt <em>abgeschlossene Handlungen in der Vergangenheit</em>: gestern, letzte Woche, um 8 Uhr etc.</p>' +
+  var got = S.pts;
+  var grade = got >= 45 ? '⭐⭐⭐ Ausgezeichnet!' : got >= 30 ? '⭐⭐ Gut gemacht!' : got >= 15 ? '⭐ Weiter üben!' : '📚 Nochmal anschauen!';
+  return '<div class="score-banner"><div class="score-num">' + got + ' Pkt.</div><div class="score-sub">' + grade + ' &nbsp;·&nbsp; Max. 50 Pkt. pro Durchgang (10 pro Aufgabe)</div></div>' +
+  '<div class="card"><div class="card-head"><div class="card-tag">Szene 8</div><div class="card-title">Zusammenfassung: Indefinido</div></div><div class="card-body">' +
+  '<div class="summary-head">📚 Wichtige Formen im Überblick</div>' +
+  '<p style="font-size:.93rem;color:var(--text-muted);margin-bottom:14px">Das <strong>Indefinido</strong> beschreibt abgeschlossene Handlungen in der Vergangenheit: <em>ayer, la semana pasada, de repente…</em></p>' +
   '<table class="verb-tbl"><thead><tr><th>Infinitiv</th><th>él / ella</th><th>ellos / ellas</th><th>Typ</th></tr></thead><tbody>' +
   '<tr><td>hablar</td><td>habló</td><td>hablaron</td><td>regelmäßig -AR</td></tr>' +
-  '<tr><td>comer</td><td>comió</td><td>comieron</td><td>regelmäßig -ER</td></tr>' +
   '<tr><td>encontrar</td><td class="ir">encontró</td><td class="ir">encontraron</td><td>regelmäßig -AR (Akzent!)</td></tr>' +
-  '<tr><td>ser / ir</td><td class="ir">fue</td><td class="ir">fueron</td><td>unregelmäßig – gleiche Formen!</td></tr>' +
-  '<tr><td>estar</td><td class="ir">estuvo</td><td class="ir">estuvieron</td><td>unregelmäßig (estuv-)</td></tr>' +
-  '<tr><td>tener</td><td class="ir">tuvo</td><td class="ir">tuvieron</td><td>unregelmäßig (tuv-)</td></tr>' +
-  '<tr><td>hacer</td><td class="ir">hizo</td><td class="ir">hicieron</td><td>unregelmäßig (c→z vor -o!)</td></tr>' +
-  '<tr><td>dar</td><td class="ir">dio</td><td class="ir">dieron</td><td>unregelmäßig – kein Akzent!</td></tr>' +
-  '<tr><td>decir</td><td class="ir">dijo</td><td class="ir">dijeron</td><td>unregelmäßig (dij-)</td></tr>' +
-  '<tr><td>poner</td><td class="ir">puso</td><td class="ir">pusieron</td><td>unregelmäßig (pus-)</td></tr>' +
-  '<tr><td>querer</td><td class="ir">quiso</td><td class="ir">quisieron</td><td>unregelmäßig (quis-)</td></tr>' +
-  '<tr><td>venir</td><td class="ir">vino</td><td class="ir">vinieron</td><td>unregelmäßig (vin-)</td></tr>' +
+  '<tr><td>dar</td><td class="ir">dio</td><td class="ir">dieron</td><td>⚡ kein Akzent!</td></tr>' +
+  '<tr><td>poner</td><td class="ir">puso</td><td class="ir">pusieron</td><td>⚡ Stamm: pus-</td></tr>' +
+  '<tr><td>querer</td><td class="ir">quiso</td><td class="ir">quisieron</td><td>⚡ Stamm: quis-</td></tr>' +
+  '<tr><td>tener</td><td class="ir">tuvo</td><td class="ir">tuvieron</td><td>⚡ Stamm: tuv-</td></tr>' +
+  '<tr><td>decir</td><td class="ir">dijo</td><td class="ir">dijeron</td><td>⚡ Stamm: dij-</td></tr>' +
+  '<tr><td>venir</td><td class="ir">vino</td><td class="ir">vinieron</td><td>⚡ Stamm: vin-</td></tr>' +
+  '<tr><td>hacer</td><td class="ir">hizo</td><td class="ir">hicieron</td><td>⚡ c→z vor -o!</td></tr>' +
+  '<tr><td>estar</td><td class="ir">estuvo</td><td class="ir">estuvieron</td><td>⚡ Stamm: estuv-</td></tr>' +
   '</tbody></table>' +
   '<div class="warn-box">⚠️ <strong>Häufige Fehler:</strong><br>' +
-  '• "ponió", "venió", "querió", "decío" → gibt es NICHT! Diese Verben sind unregelmäßig.<br>' +
-  '• "dio", "vio", "fue" → kein Akzent (kurze/einsilbige unregelmäßige Formen)<br>' +
-  '• "hizo" (él/ella) ABER "hicieron" (ellos) – Vokalanpassung vor -o<br>' +
-  '• "dijeron" NICHT "dijieron" – nach j kein doppeltes i!</div>' +
-  '</div>' +
-  '<button class="btn-next show" onclick="goTo(\'reflexion\')">Zur Reflexionsfrage →</button>' +
-  '</div></div>';
+  '• "ponió", "venió", "tenió", "estuvió" → gibt es <strong>nicht</strong>! Diese Verben haben eigene Stämme.<br>' +
+  '• "dio", "vio", "fue", "dijo" → <strong>kein Akzent</strong> bei unregelmäßigen Kurzformen.<br>' +
+  '• "hizo" (él) – aber "hicieron" (ellos) → Vokalanpassung nur vor -o.<br>' +
+  '• "dijeron" – <strong>kein doppeltes i</strong> nach j!</div>' +
+  '</div></div><button class="btn-next show" style="margin-left:0" onclick="goTo(\'reflexion\')">Zur Reflexionsfrage →</button>';
 }
 
 function rReflexion() {
-  return '<div class="card"><div class="card-head"><div class="card-tag">Abschluss · Szene 9</div><div class="card-title">💬 Reflexión final</div></div><div class="card-body">' +
-  '<div class="ref-box purple"><div class="ref-title">🗣️ Piensa y discute con tu compañero/-a:</div>' +
-  '¿Qué habrías hecho tú en el lugar de Diego?<br>¿Por qué crees que Diego tuvo miedo de decir la verdad a sus padres?<br>¿Cuándo es más difícil decir la verdad?</div>' +
+  return '<div class="card"><div class="card-head"><div class="card-tag">Abschluss · Szene 8</div><div class="card-title">💬 Reflexión final</div></div><div class="card-body">' +
+  '<div class="ref-box purple"><div class="ref-title">🗣️ Piensa y habla con tu compañero/-a:</div>' +
+  '¿Qué habrías hecho tú en el lugar de Diego?<br>' +
+  '¿Por qué es a veces tan difícil decir la verdad?<br>' +
+  '¿Cuándo fue la última vez que tomaste una decisión difícil?</div>' +
   '<div class="ref-box blue"><div class="ref-title" style="color:#0D47A1">🖊️ Escribe 2–3 frases sobre la historia usando el Indefinido:</div>' +
-  '<span style="color:#1565C0">Beschreibe, was in der Geschichte passiert ist. Verwende das Indefinido!<br><em style="font-size:.88rem">Ejemplo: "Diego recibió una mala nota y decidió... Su madre encontró... Al final Diego dijo..."</em></span></div>' +
+  '<span style="color:#1565C0">Beschreibe, was in der Geschichte passiert ist.<br>' +
+  '<em style="font-size:.88rem">Beispiel: "Diego recibió una mala nota y decidió... Su madre encontró... Al final Diego dijo..."</em></span>' +
+  '</div>' +
   '<div style="text-align:center;margin-top:20px">' +
   '<button class="btn-action" onclick="restart()">🔄 Nochmal von vorne</button>' +
   '<button class="btn-action secondary" onclick="goTo(\'choice1\')">🔀 Anderen Pfad ausprobieren</button>' +
   '</div></div></div>';
 }
 
-// ════════════════════════════════════════════════
-// ID PATCH – fix scene references in grammar scenes
-// ════════════════════════════════════════════════
-// The grammar renderer uses sc.title to build IDs – set id_ref on each scene
-Object.keys(SCENES).forEach(function(id) {
-  SCENES[id].id_ref = id;
-});
-
-// Override the grammar renderer to use stable IDs instead of title-based
-function rGrammar(sc) {
-  var task = sc.task;
-  var key = task.key;
-  var already = S.done[key];
-  var sid = sc.id_ref;
-  var html = '';
-
-  html += '<div class="card">';
-  html += '<div class="card-head"><div class="card-tag">Szene ' + sc.num + ' ' + pathChip(sc.path) + '</div><div class="card-title">' + sc.title + '</div></div>';
-  html += '<div class="card-body">';
-  html += '<div class="story">' + sc.story + '</div>';
-  html += '<div class="task-section">';
-  html += '<div class="task-instr">' + task.instr + '</div>';
-  html += '<div class="task-q">' + task.q.replace('___', '<span class="gap">___</span>') + '</div>';
-  html += '<div class="task-hint">' + task.hint + '</div>';
-  html += '<div class="opts-grid">';
-
-  task.opts.forEach(function(opt, i) {
-    var cls = 'opt-btn';
-    var disabled = '';
-    if (already) {
-      disabled = 'disabled';
-      if (i === task.ok) cls += ' correct';
-    }
-    html += '<button class="' + cls + '" ' + disabled + ' onclick="checkQ(\'' + key + '\',' + i + ',' + task.ok + ',\'' + sid + '\')">' + opt + '</button>';
-  });
-
-  html += '</div>';
-
-  if (already) {
-    html += '<div class="feedback show ok">' + task.fb_ok + '</div>';
-  } else {
-    html += '<div class="feedback" id="fb-' + sid + '"></div>';
-  }
-
-  var nxtCls = already ? 'btn-next show' : 'btn-next';
-  html += '<button class="' + nxtCls + '" id="next-btn-' + sid + '" onclick="goTo(\'' + sc.next + '\')">Weiter →</button>';
-  html += '</div></div></div>';
-  return html;
-}
-
-// Override checkQ to use stable IDs
-function checkQ(taskKey, chosen, correctIdx, sid) {
-  if (S.done[taskKey]) return;
-  var sc = SCENES[sid];
-  if (!sc) return;
-  var task = sc.task;
-  var isOk = (chosen === correctIdx);
-  if (!S.tries[taskKey]) S.tries[taskKey] = 0;
-
-  var buttons = document.querySelectorAll('.opt-btn');
-
-  if (isOk) {
-    var pts = S.tries[taskKey] === 0 ? 10 : 5;
-    S.pts += pts;
-    S.done[taskKey] = true;
-    updateHUD();
-    buttons.forEach(function(b, i) {
-      b.disabled = true;
-      if (i === correctIdx) b.classList.add('correct');
-    });
-    var fbEl = document.getElementById('fb-' + sid);
-    if (fbEl) {
-      fbEl.className = 'feedback show ok';
-      fbEl.innerHTML = task.fb_ok + (S.tries[taskKey] > 0 ? ' <em style="color:#555">(+5 Pkt. – 2. Versuch)</em>' : ' <em style="color:#555">(+10 Pkt.)</em>');
-    }
-    var nBtn = document.getElementById('next-btn-' + sid);
-    if (nBtn) nBtn.classList.add('show');
-  } else {
-    S.tries[taskKey]++;
-    buttons[chosen].classList.add('wrong');
-    var fbEl2 = document.getElementById('fb-' + sid);
-    if (S.tries[taskKey] >= 2) {
-      S.done[taskKey] = true;
-      buttons.forEach(function(b, i) {
-        b.disabled = true;
-        if (i === correctIdx) b.classList.add('correct');
-      });
-      if (fbEl2) { fbEl2.className = 'feedback show nope'; fbEl2.innerHTML = task.fb_no; }
-      var nBtn2 = document.getElementById('next-btn-' + sid);
-      if (nBtn2) nBtn2.classList.add('show');
-    } else {
-      if (fbEl2) { fbEl2.className = 'feedback show nope'; fbEl2.innerHTML = task.fb_no + ' <em>– Noch ein Versuch!</em>'; }
-    }
-  }
-}
-
 function restart() {
-  S = { scene: 'intro', pts: 0, path: '', tries: {}, done: {} };
+  S = { scene:'intro', pts:0, path:'', tries:{}, done:{} };
   updateHUD();
   goTo('intro');
 }
 
-// ════════════════════════════════════════════════
-// INIT
-// ════════════════════════════════════════════════
-document.addEventListener('DOMContentLoaded', function() {
-  goTo('intro');
-});
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', function() { goTo('intro'); });
 </script>
 </body>
 </html>
