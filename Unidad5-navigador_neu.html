@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navegador de aprendizaje · Unidad 5 · Mi viaje a México</title>
+<style>
+:root{
+  --bg:#0e1117; --bg2:#161b22; --card:#1c2230; --card2:#232b3a;
+  --txt:#e6edf3; --muted:#9aa7b8; --line:#2d3748;
+  --accent:#f5a623;
+  --c:#2dd4bf; --c-dim:#0f3b36;
+  --a:#5b9cff; --a-dim:#16284a;
+  --b:#c084fc; --b-dim:#321a4d;
+  --ok:#3fb950; --ok-dim:#10301a;
+  --no:#f85149; --no-dim:#3a1414;
+  --warn:#e3b341; --warn-dim:#3a2f10;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:radial-gradient(1200px 600px at 80% -10%,#1b2330,transparent),var(--bg);
+  color:var(--txt); line-height:1.6; padding:0 0 60px;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+header{text-align:center;padding:34px 18px 22px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(245,166,35,.08),transparent);}
+header .flag{font-size:34px;letter-spacing:2px}
+h1{font-size:1.7rem;margin:6px 0 2px;font-weight:700}
+header .sub{color:var(--muted);font-size:.98rem}
+header .meta{margin-top:8px;font-size:.8rem;color:var(--muted)}
+#topbar{position:sticky;top:0;z-index:50;background:rgba(14,17,23,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:none}
+#topbar .inner{max-width:920px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#topbar .label{font-size:.85rem;color:var(--muted);white-space:nowrap}
+#topbar .pathtag{font-weight:700;padding:3px 10px;border-radius:20px;font-size:.8rem}
+.progress{flex:1;min-width:140px;height:10px;background:var(--card);border-radius:20px;overflow:hidden}
+.progress > i{display:block;height:100%;width:0;border-radius:20px;transition:width .5s ease}
+#topbar button{background:none;border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:20px;cursor:pointer;font-size:.8rem}
+#topbar button:hover{border-color:var(--accent);color:var(--txt)}
+section{display:none;animation:fade .4s ease}
+section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:18px 0}
+.card h2{font-size:1.3rem;margin-bottom:4px}
+.card h3{font-size:1.08rem;margin:16px 0 6px;color:var(--accent)}
+.lead{color:var(--muted);margin-bottom:10px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 22px}
+li{margin:4px 0}
+.es{font-style:italic;color:#ffe9c2}
+.de{color:var(--muted);font-size:.92em}
+code,.tag{background:var(--card2);padding:1px 7px;border-radius:6px;font-family:ui-monospace,monospace;font-size:.92em;color:#ffd9a0}
+.box{background:var(--bg2);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0}
+.box.gram{border-left-color:var(--a)}
+.box.tip{border-left-color:var(--c)}
+.box.kultur{border-left-color:var(--b)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--card2);color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#1a1205;border:none;padding:11px 20px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .1s,filter .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.q{margin:18px 0;padding:16px;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.q.solved{border-color:var(--ok)}
+.q .qtext{font-weight:600;margin-bottom:4px}
+.q .qmeta{font-size:.78rem;color:var(--muted);margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:11px 14px;border-radius:9px;margin:7px 0;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--ok-dim)}
+.opt.no{border-color:var(--no);background:var(--no-dim)}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;padding:10px 12px;border-radius:8px;font-size:.92rem;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-dim);border:1px solid var(--ok)}
+.fb.no{background:var(--no-dim);border:1px solid var(--no)}
+.fb.almost{background:var(--warn-dim);border:1px solid var(--warn)}
+.openrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.spinput{flex:1;min-width:180px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 12px;font-family:inherit;font-size:1rem}
+.spinput:focus{outline:none;border-color:var(--accent)}
+.spinput.ok{border-color:var(--ok);background:var(--ok-dim)}
+textarea.spinput{width:100%;min-height:130px;resize:vertical;margin-top:8px}
+.keyboard{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.keyboard button{background:var(--card2);border:1px solid var(--line);color:#ffe9c2;border-radius:8px;min-width:38px;padding:7px 0;font-size:1.02rem;cursor:pointer;transition:.12s}
+.keyboard button:hover{border-color:var(--accent);background:var(--card)}
+.keyboard .kbhint{flex-basis:100%;font-size:.74rem;color:var(--muted);margin-bottom:2px}
+.pathcard{border-radius:var(--r);padding:20px;border:2px solid var(--line);background:var(--card)}
+.pathcard .badge{display:inline-block;font-weight:800;padding:4px 12px;border-radius:20px;font-size:.85rem;margin-bottom:8px}
+.pathcard h3{margin:0 0 4px;color:var(--txt)}
+.pathcard p{font-size:.93rem;color:var(--muted);margin:4px 0}
+.pc-c{border-color:var(--c)} .pc-c .badge{background:var(--c-dim);color:var(--c)}
+.pc-a{border-color:var(--a)} .pc-a .badge{background:var(--a-dim);color:var(--a)}
+.pc-b{border-color:var(--b)} .pc-b .badge{background:var(--b-dim);color:var(--b)}
+.stationbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.stationbar .st{flex:1;min-width:120px;text-align:center;padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:.82rem;color:var(--muted);cursor:pointer;position:relative}
+.stationbar .st.cur{border-color:var(--accent);color:var(--txt);font-weight:700}
+.stationbar .st.locked{opacity:.5;cursor:not-allowed}
+.stationbar .st.done .n::after{content:" ✓";color:var(--ok)}
+.stationbar .st .n{display:block;font-size:1.15rem;font-weight:800}
+.stationbar .st .lk{font-size:.72rem}
+.check{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;margin:6px 0;cursor:pointer}
+.check input{margin-top:5px;width:17px;height:17px;accent-color:var(--accent)}
+.check span{font-size:.93rem}
+.takeaways{background:linear-gradient(135deg,rgba(245,166,35,.1),transparent);border:1px solid var(--accent);border-radius:var(--r);padding:18px;margin:18px 0}
+.takeaways h3{color:var(--accent);margin-top:0}
+.reflex{background:var(--b-dim);border:1px solid var(--b);border-radius:var(--r);padding:18px;margin:18px 0}
+.reflex h3{color:var(--b);margin-top:0}
+.banner{padding:12px 16px;border-radius:10px;margin:14px 0;font-weight:600;display:none}
+.banner.show{display:block}
+.banner.gate{background:var(--warn-dim);border:1px solid var(--warn);color:#ffe9c2}
+.banner.pass{background:var(--ok-dim);border:1px solid var(--ok)}
+.scoreline{font-size:.9rem;color:var(--muted);margin-top:10px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:30px;padding:0 18px}
+@media(max-width:600px){h1{font-size:1.4rem}.card{padding:16px}}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="inner">
+    <span class="pathtag" id="tb-tag">–</span>
+    <span class="label" id="tb-label">Estación 0/4</span>
+    <div class="progress"><i id="tb-bar"></i></div>
+    <button onclick="restartAll()">Neu starten ⌂</button>
+  </div>
+</div>
+
+<header>
+  <div class="flag">🇲🇽</div>
+  <h1>Mi viaje a México</h1>
+  <div class="sub">Navegador de aprendizaje · <i>Apúntate 2 · Unidad 5</i></div>
+  <div class="meta">Clase 8 · Gymnasium · objetivo: describir un país, contar lo que viviste (pretérito indefinido) y compartir impresiones de viaje</div>
+</header>
+
+<div class="wrap">
+
+<section id="intro" class="active">
+  <div class="card">
+    <h2>¡Hola y bienvenido/a! 👋</h2>
+    <p class="lead">Hier lernst du, wie du auf Spanisch ein Land vorstellst und von einer Reise erzählst – wie in Unidad 5 über Mexiko.</p>
+    <p>So läuft es:</p>
+    <ol>
+      <li>Du machst den <strong>Einstiegstest (6 Fragen, auf Spanisch)</strong>.</li>
+      <li>Der Test legt <strong>endgültig fest</strong>, welcher der drei Lernwege zu dir passt – ein Wechsel ist danach nicht möglich.</li>
+      <li>Jeder Lernweg hat <strong>4 Stationen</strong>: Info → Quiz → Vertiefung → Schreibaufgabe.</li>
+      <li><strong>Wichtig:</strong> Die Vertiefung öffnet sich erst, wenn du <strong>alle Quizfragen richtig</strong> beantwortet hast.</li>
+    </ol>
+    <div class="box tip"><strong>Tipp:</strong> Bei Fragen, die eine spanische Antwort verlangen, erscheint eine kleine Tastatur mit <span class="es">á é í ó ú ñ ü ¿ ¡</span>.</div>
+    <div class="btnrow">
+      <button class="btn" onclick="show('test')">Einstiegstest starten →</button>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <div class="card">
+    <h2>Test de entrada <span class="de">· 6 preguntas</span></h2>
+    <p class="lead">Elige una respuesta en cada pregunta. Sofort-Feedback (Erklärung auf Deutsch).</p>
+    <div id="testbox"></div>
+    <div class="scoreline" id="testprogress">0 / 6 beantwortet</div>
+    <div class="btnrow">
+      <button class="btn hidden" id="test-result-btn" onclick="finishTest()">Ergebnis ansehen →</button>
+    </div>
+  </div>
+</section>
+
+<section id="result">
+  <div class="card">
+    <h2>Dein Lernweg steht fest</h2>
+    <p class="lead" id="result-intro"></p>
+    <div id="result-card"></div>
+    <div class="btnrow">
+      <button class="btn" id="result-start" onclick="startAssigned()">Lernweg starten →</button>
+    </div>
+    <p class="de" style="margin-top:14px">Ein Wechsel des Lernwegs ist nicht vorgesehen – der Test entscheidet.</p>
+  </div>
+</section>
+
+<section id="path">
+  <div class="stationbar" id="stationbar"></div>
+  <div id="stationcontent"></div>
+</section>
+
+<footer>
+  Navegador de aprendizaje · Unidad 5 „Mi viaje a México" · apúntate 2 · funciona sin internet
+</footer>
+</div>
+
+<script>
+/* =================================================================
+   EINGANGSTEST
+   Die richtige Antwort wird per Zufall auf Position 0, 1 oder 2 gesetzt.
+   ================================================================= */
+const TEST_RAW = [
+  { q:"¿Cómo se llama la capital de México?",
+    correct:"la Ciudad de México",
+    wrong:["Madrid","Guatemala"],
+    fb:"<b>la Ciudad de México</b> ist die Hauptstadt (<i>la capital</i>)." },
+  { q:"Completa: «Ayer yo ___ en la playa.» (estar)",
+    correct:"estuve",
+    wrong:["estaba","estoy"],
+    fb:"<b>estuve</b> – der Indefinido von <i>estar</i> ist unregelmäßig: estuve, estuviste, estuvo …" },
+  { q:"¿Qué frase significa «niemand spielt am Strand»?",
+    correct:"Nadie juega en la playa.",
+    wrong:["Nada juega en la playa.","Nunca juega en la playa."],
+    fb:"<b>nadie</b> = niemand · <i>nada</i> = nichts · <i>nunca</i> = nie." },
+  { q:"Completa: «La semana pasada nosotros ___ una excursión.» (hacer)",
+    correct:"hicimos",
+    wrong:["hacíamos","hacemos"],
+    fb:"<b>hicimos</b> – <i>hacer</i> im Indefinido: hice, hiciste, hizo, hicimos …" },
+  { q:"¿Cómo reaccionas cuando alguien cuenta algo interesante?",
+    correct:"¡No me digas!",
+    wrong:["¡Cállate!","¡Buenos días!"],
+    fb:"<b>¡No me digas!</b> (Nicht zu fassen!). <i>¡Cállate!</i> heißt „Sei still!“." },
+  { q:"¿Qué significa la doble negación «No vino nadie a la fiesta»?",
+    correct:"Niemand kam zur Party.",
+    wrong:["Alle kamen zur Party.","Jemand kam zur Party."],
+    fb:"Steht <i>nadie</i> hinter dem Verb, kommt davor ein <b>no</b>: „No … nadie“ = niemand." }
+];
+
+/* Mische die Optionen zufällig und merke die korrekte Position */
+function buildTest(raw){
+  return raw.map(item=>{
+    const pos = Math.floor(Math.random()*3);
+    const opts = [...item.wrong];
+    opts.splice(pos, 0, item.correct);
+    return { q:item.q, opts, correct:pos, fb:item.fb };
+  });
+}
+let TEST = buildTest(TEST_RAW);
+
+/* =================================================================
+   LERNWEGE
+   ================================================================= */
+const PATHS = {
+/* ============================ RUTA C ============================ */
+C:{
+ name:"Ruta C · Einstieg", color:"var(--c)", dim:"var(--c-dim)", cls:"pc-c",
+ stations:[
+  { type:"info", title:"Estación 1 · Información", body:`
+    <h3>Ein Land vorstellen – ganz einfach</h3>
+    <table>
+      <tr><th>Spanisch</th><th>Deutsch</th></tr>
+      <tr><td class="es">El país se llama México.</td><td class="de">Das Land heißt Mexiko.</td></tr>
+      <tr><td class="es">La capital es la Ciudad de México.</td><td class="de">Die Hauptstadt ist Mexiko-Stadt.</td></tr>
+      <tr><td class="es">La lengua oficial es el español.</td><td class="de">Die Amtssprache ist Spanisch.</td></tr>
+      <tr><td class="es">México limita con Estados Unidos.</td><td class="de">Mexiko grenzt an die USA.</td></tr>
+      <tr><td class="es">Tiene 126 millones de habitantes.</td><td class="de">Es hat 126 Mio. Einwohner.</td></tr>
+    </table>
+    <div class="box tip"><strong>Merke:</strong> <span class="es">limitar con</span> = grenzen an · <span class="es">el/la habitante</span> = der/die Einwohner/in.</div>
+    <h3>Über die Reise erzählen: pretérito indefinido</h3>
+    <p>Für gestern / letzte Woche benutzt du den <strong>pretérito indefinido</strong>. Drei wichtige unregelmäßige Verben:</p>
+    <table>
+      <tr><th>Verb</th><th>yo</th><th>él/ella</th><th>Beispiel</th></tr>
+      <tr><td>estar (sein)</td><td class="es">estuve</td><td class="es">estuvo</td><td class="es">Estuve en la playa.</td></tr>
+      <tr><td>hacer (machen)</td><td class="es">hice</td><td class="es">hizo</td><td class="es">Hice un picnic.</td></tr>
+      <tr><td>venir (kommen)</td><td class="es">vine</td><td class="es">vino</td><td class="es">Vino mi prima.</td></tr>
+      <tr><td>ir/ser (gehen/sein)</td><td class="es">fui</td><td class="es">fue</td><td class="es">¡Fue genial!</td></tr>
+    </table>
+    <h3>Befehle mit reflexiven Verben (Imperativ)</h3>
+    <ul>
+      <li class="es">¡Siéntate! <span class="de">– Setz dich!</span></li>
+      <li class="es">¡Cállate! <span class="de">– Sei still!</span></li>
+      <li class="es">¡Levántate! <span class="de">– Steh auf!</span></li>
+    </ul>
+    <div class="box gram"><strong>Tipp:</strong> Sag laut: <i>estuve, hice, vine, fue</i>. Diese vier brauchst du immer wieder.</div>` },
+
+  { type:"quiz", title:"Estación 2 · Quiz", intro:"Beantworte alle Fragen <b>richtig</b>, um die Vertiefung freizuschalten.",
+    questions:[
+      { type:"mc", q:"¿Cómo presentas la capital de México?",
+        opts:["La capital es la Ciudad de México.","El país se llama español.","Limita con habitantes."], correct:0,
+        fb:"<i>La capital es …</i> stellt die Hauptstadt vor." },
+      { type:"open", q:"Completa con estar (yo): «Ayer ___ en casa de mi abuela.»",
+        accept:["estuve"], fb:"<b>estuve</b> – yo-Form von <i>estar</i> im Indefinido." },
+      { type:"open", q:"Completa con hacer (yo): «El sábado ___ un picnic.»",
+        accept:["hice"], fb:"<b>hice</b> – yo-Form von <i>hacer</i>." },
+      { type:"mc", q:"«niemand» heißt auf Spanisch …",
+        opts:["nadie","nada","nunca"], correct:0,
+        fb:"<b>nadie</b> = niemand · <i>nada</i> = nichts · <i>nunca</i> = nie." },
+      { type:"open", q:"Completa con venir (él/ella): «Luego ___ mi prima.»",
+        accept:["vino"], fb:"<b>vino</b> – 3. Person von <i>venir</i>." },
+      { type:"mc", q:"Ordnest du einem Freund, sich zu setzen, sagst du:",
+        opts:["¡Siéntate!","¡Te sienta!","¡Sentar!"], correct:0,
+        fb:"<b>¡Siéntate!</b> – das Reflexivpronomen <i>-te</i> wird angehängt." },
+      { type:"open", q:"Completa con ser/ir: «¡___ genial!» (= Es war genial!)",
+        accept:["fue"], fb:"<b>fue</b> – 3. Person von <i>ser/ir</i>." }
+    ] },
+
+  { type:"deepen", title:"Estación 3 · Vertiefung", body:`
+    <h3>Reaktionsformeln – im Gespräch mitreden</h3>
+    <ul>
+      <li><span class="es">¿Qué pasó?</span> <span class="de">– Was ist passiert?</span></li>
+      <li><span class="es">¡Cuéntame!</span> <span class="de">– Erzähl mal!</span></li>
+      <li><span class="es">¡No me digas!</span> <span class="de">– Nicht zu fassen!</span></li>
+      <li><span class="es">¡Qué padre!</span> <span class="de">– Wie cool! (mexikanisch)</span></li>
+    </ul>
+    <div class="box kultur"><strong>Landeskunde:</strong> In Mexiko sagt man <span class="es">¡Qué padre!</span> statt <span class="es">¡Qué guay!</span>, und <span class="es">el jugo</span> statt <span class="es">el zumo</span> (Saft).</div>
+    <h3>Lies die Mini-Geschichte laut</h3>
+    <p class="es">El sábado <b>estuve</b> en Xochimilco. <b>Hice</b> un picnic con mi familia. Luego <b>vino</b> mi prima. ¡<b>Fue</b> genial!</p>
+    <p class="de">Am Samstag war ich in Xochimilco. Ich machte ein Picknick mit meiner Familie. Dann kam meine Cousine. Es war toll!</p>
+    <div class="box gram"><strong>Bindewörter:</strong> <span class="es">primero</span> · <span class="es">luego</span> · <span class="es">al final</span>.</div>` },
+
+  { type:"write", title:"Estación 4 · Schreibaufgabe", body:`
+    <h3>Schreibe 3–4 Sätze über einen Ausflug (echt oder erfunden)</h3>
+    <div class="box tip">Gerüst:<br>
+      <span class="es">El fin de semana estuve en …</span><br>
+      <span class="es">Hice …</span><br>
+      <span class="es">Luego vino …</span><br>
+      <span class="es">¡Fue …!</span></div>`,
+    checklist:[
+      "Ich habe mindestens 3 Sätze geschrieben.",
+      "Ich habe estuve, hice oder vine benutzt.",
+      "Ich habe einen Ort genannt (z. B. la playa, Xochimilco).",
+      "Mein letzter Satz drückt ein Gefühl aus (¡Fue genial!)."
+    ] }
+ ],
+ takeaways:[
+  "Land vorstellen: <i>El país se llama… / La capital es… / Limita con…</i>",
+  "Indefinido: <b>estuve, hice, vine, fue</b>.",
+  "<i>nadie</i> = niemand, <i>nada</i> = nichts, <i>nunca</i> = nie.",
+  "Imperativ reflexiv: Pronomen anhängen – <i>¡Siéntate! ¡Cállate!</i>",
+  "Reagieren: <i>¡Cuéntame! · ¿Qué pasó? · ¡No me digas!</i>"
+ ],
+ reflexion:"Welche der vier Formen (estuve / hice / vine / fue) fällt dir noch schwer? Schreibe für genau dieses Verb einen eigenen Beispielsatz."
+},
+
+/* ============================ RUTA A ============================ */
+A:{
+ name:"Ruta A · Aufbau", color:"var(--a)", dim:"var(--a-dim)", cls:"pc-a",
+ stations:[
+  { type:"info", title:"Estación 1 · Información", body:`
+    <h3>Ein Land beschreiben – mit Struktur</h3>
+    <table>
+      <tr><th>Schritt</th><th>Redemittel</th></tr>
+      <tr><td>Einleiten</td><td class="es">Os voy a presentar un país de Latinoamérica.</td></tr>
+      <tr><td>Eckdaten</td><td class="es">El nombre oficial es… / La capital es… / Tiene … millones de habitantes.</td></tr>
+      <tr><td>Lage</td><td class="es">Limita con… / Está en…</td></tr>
+      <tr><td>Kultur</td><td class="es">Las comidas típicas son… / Las culturas antiguas son los mayas y los aztecas.</td></tr>
+    </table>
+    <div class="box tip"><strong>Zahlen über 1000:</strong> <span class="es">1.000 = mil · 1.000.000 = un millón de habitantes</span> (mit <i>de</i>).</div>
+
+    <h3>Pretérito indefinido – unregelmäßige Verben (alle Personen)</h3>
+    <table>
+      <tr><th></th><th>estar</th><th>hacer</th><th>venir</th><th>ir/ser</th></tr>
+      <tr><td>yo</td><td class="es">estuve</td><td class="es">hice</td><td class="es">vine</td><td class="es">fui</td></tr>
+      <tr><td>tú</td><td class="es">estuviste</td><td class="es">hiciste</td><td class="es">viniste</td><td class="es">fuiste</td></tr>
+      <tr><td>él/ella</td><td class="es">estuvo</td><td class="es">hizo</td><td class="es">vino</td><td class="es">fue</td></tr>
+      <tr><td>nosotros</td><td class="es">estuvimos</td><td class="es">hicimos</td><td class="es">vinimos</td><td class="es">fuimos</td></tr>
+      <tr><td>vosotros</td><td class="es">estuvisteis</td><td class="es">hicisteis</td><td class="es">vinisteis</td><td class="es">fuisteis</td></tr>
+      <tr><td>ellos</td><td class="es">estuvieron</td><td class="es">hicieron</td><td class="es">vinieron</td><td class="es">fueron</td></tr>
+    </table>
+    <div class="box gram"><strong>Achtung:</strong> bei <i>hacer</i> wird in der 3. Person Singular aus <i>c</i> ein <b>z</b>: <span class="es">él hizo</span>.</div>
+
+    <h3>Indefinido der regelmäßigen Verben (alle Personen)</h3>
+    <table>
+      <tr><th></th><th>-ar (visitar)</th><th>-er (comer)</th><th>-ir (vivir)</th></tr>
+      <tr><td>yo</td><td class="es">visité</td><td class="es">comí</td><td class="es">viví</td></tr>
+      <tr><td>tú</td><td class="es">visitaste</td><td class="es">comiste</td><td class="es">viviste</td></tr>
+      <tr><td>él/ella</td><td class="es">visitó</td><td class="es">comió</td><td class="es">vivió</td></tr>
+      <tr><td>nosotros</td><td class="es">visitamos</td><td class="es">comimos</td><td class="es">vivimos</td></tr>
+      <tr><td>vosotros</td><td class="es">visitasteis</td><td class="es">comisteis</td><td class="es">vivisteis</td></tr>
+      <tr><td>ellos</td><td class="es">visitaron</td><td class="es">comieron</td><td class="es">vivieron</td></tr>
+    </table>
+
+    <h3>Imperativ reflexiver Verben: Singular & Plural</h3>
+    <ul>
+      <li>Singular: <span class="es">¡Siéntate! · ¡Despiértate! · ¡Acuérdate!</span></li>
+      <li>Plural: <span class="es">¡Sentaos! · ¡Callaos! · ¡Acordaos!</span> <span class="de">(das -d entfällt!)</span></li>
+    </ul>
+
+    <h3>Verneinung: nada / nadie / nunca</h3>
+    <p>Stehen sie <strong>vor</strong> dem Verb, brauchst du kein <i>no</i>: <span class="es">Nadie vino.</span> · <span class="es">Ana nunca come chipotle.</span></p>` },
+
+  { type:"quiz", title:"Estación 2 · Quiz", intro:"Alle Fragen <b>richtig</b> = Vertiefung frei.",
+    questions:[
+      { type:"mc", q:"«Mexiko grenzt an die USA.»",
+        opts:["México limita con Estados Unidos.","México tiene Estados Unidos.","México es Estados Unidos."], correct:0,
+        fb:"<b>limitar con</b> = grenzen an." },
+      { type:"open", q:"hacer (él/ella): «Mi prima ___ un pastel de chocolate.»",
+        accept:["hizo"], fb:"<b>hizo</b> – c→z in der 3. Person." },
+      { type:"open", q:"estar (nosotros): «___ en Tulum dos semanas.»",
+        accept:["estuvimos"], fb:"<b>estuvimos</b> – nosotros-Form von <i>estar</i>." },
+      { type:"mc", q:"«Ana isst nie Chipotle.» – «Ana ___ come chipotle.»",
+        opts:["nunca","nada","nadie"], correct:0,
+        fb:"<b>nunca</b> = nie. Vor dem Verb ohne <i>no</i>." },
+      { type:"open", q:"venir (él/ella): «Después ___ mi tío.»",
+        accept:["vino"], fb:"<b>vino</b> – 3. Person von <i>venir</i>." },
+      { type:"open", q:"ir/ser (él/ella): «El viaje ___ genial.»",
+        accept:["fue"], fb:"<b>fue</b> – 3. Person von <i>ser/ir</i>." },
+      { type:"open", q:"visitar (yo): «Ayer ___ el museo de chocolate.»",
+        accept:["visité"], fb:"<b>visité</b> – regelmäßige -ar-Endung -é." },
+      { type:"open", q:"Imperativ Plural von «sentarse»: «¡___!»",
+        accept:["sentaos"], fb:"<b>¡Sentaos!</b> – das -d entfällt." },
+      { type:"mc", q:"«1.200.000 habitantes» in Worten?",
+        opts:["un millón doscientos mil","cien mil doscientos","mil doscientos"], correct:0,
+        fb:"<b>un millón doscientos mil</b> = 1.200.000." }
+    ] },
+
+  { type:"deepen", title:"Estación 3 · Vertiefung", body:`
+    <h3>Erzählen mit TAE-Struktur</h3>
+    <table>
+      <tr><th>T – Aussage</th><td class="es">El fin de semana fue genial.</td></tr>
+      <tr><th>A – was passierte</th><td class="es">Estuve en Xochimilco e hice un picnic con mi familia.</td></tr>
+      <tr><th>E – Eindruck</th><td class="es">Vimos las trajineras de colores. ¡Qué padre!</td></tr>
+    </table>
+    <div class="box gram"><strong>Bindewörter:</strong> <span class="es">primero</span> · <span class="es">luego / después</span> · <span class="es">al final</span>.</div>
+    <h3>Reagieren im Dialog</h3>
+    <p class="es">– Ayer fue un día fatal. – ¿Por qué? ¡Cuéntame! – Fui a la playa y empezó a llover. – ¡No me digas!</p>
+    <div class="box kultur"><strong>Landeskunde:</strong> <span class="es">la fiesta de quince</span> – das große Fest zum 15. Geburtstag eines Mädchens in Mexiko.</div>` },
+
+  { type:"write", title:"Estación 4 · Schreibaufgabe", body:`
+    <h3>Schreibe einen Reisebericht (ca. 50–70 Wörter)</h3>
+    <p>Baue deinen Text nach <strong>TAE</strong> auf und nutze mindestens drei unregelmäßige Indefinido-Verben.</p>
+    <div class="box tip">Verwende <span class="es">primero / luego / al final</span> und ende mit einem Eindruck.</div>`,
+    checklist:[
+      "Mein Text folgt TAE (Aussage – was passierte – Eindruck).",
+      "Mindestens 3 unregelmäßige Indefinido-Formen (estuve, hice, vine, fui …).",
+      "Bindewörter benutzt (primero, luego, al final).",
+      "nada, nadie oder nunca korrekt eingebaut.",
+      "Schluss mit Eindruck (¡Fue genial! / ¡Qué padre!)."
+    ] }
+ ],
+ takeaways:[
+  "Land beschreiben: Einleitung → Eckdaten → Lage → Kultur.",
+  "Indefinido unregelmäßig (alle Personen) – Achtung <i>hizo</i> (c→z).",
+  "Regelmäßig: alle 6 Personen für -ar/-er/-ir.",
+  "Imperativ Plural: -d entfällt (<i>¡Sentaos!</i>).",
+  "Verneinung vor dem Verb ohne <i>no</i>: <i>Nadie vino.</i>",
+  "TAE + Bindewörter machen Erzählungen rund."
+ ],
+ reflexion:"Vergleiche estar und ser im Indefinido: Warum <i>estuve</i> bei einem Ort, aber <i>fue</i> bei einer Bewertung? Formuliere die Regel in eigenen Worten."
+},
+
+/* ============================ RUTA B ============================ */
+B:{
+ name:"Ruta B · Vertiefung", color:"var(--b)", dim:"var(--b-dim)", cls:"pc-b",
+ stations:[
+  { type:"info", title:"Estación 1 · Información", body:`
+    <h3>Indefinido im Detail – Muster erkennen</h3>
+    <table>
+      <tr><th></th><th>dar</th><th>poder</th><th>poner</th><th>tener</th></tr>
+      <tr><td>yo</td><td class="es">di</td><td class="es">pude</td><td class="es">puse</td><td class="es">tuve</td></tr>
+      <tr><td>tú</td><td class="es">diste</td><td class="es">pudiste</td><td class="es">pusiste</td><td class="es">tuviste</td></tr>
+      <tr><td>él/ella</td><td class="es">dio</td><td class="es">pudo</td><td class="es">puso</td><td class="es">tuvo</td></tr>
+      <tr><td>nosotros</td><td class="es">dimos</td><td class="es">pudimos</td><td class="es">pusimos</td><td class="es">tuvimos</td></tr>
+      <tr><td>vosotros</td><td class="es">disteis</td><td class="es">pudisteis</td><td class="es">pusisteis</td><td class="es">tuvisteis</td></tr>
+      <tr><td>ellos</td><td class="es">dieron</td><td class="es">pudieron</td><td class="es">pusieron</td><td class="es">tuvieron</td></tr>
+    </table>
+    <div class="box gram"><strong>u-Stamm:</strong> estar/poder/poner/tener. <strong>i-Stamm:</strong> hacer/venir. <strong>Sonderfall dar:</strong> nimmt -er/-ir-Endungen ohne Akzent.</div>
+
+    <h3>Stamm- & Rechtschreibwechsel</h3>
+    <ul>
+      <li>-ir-Verben mit Stammwechsel (3. Person): <span class="es">pedir → pidió / pidieron</span>, <span class="es">dormir → durmió</span>.</li>
+      <li>Rechtschreibung yo-Form (-ar): <span class="es">llegar → llegué</span>, <span class="es">buscar → busqué</span>, <span class="es">empezar → empecé</span>.</li>
+    </ul>
+
+    <h3>Doppelte Verneinung</h3>
+    <ul>
+      <li class="es">No vino nadie a la fiesta. <span class="de">(= Nadie vino.)</span></li>
+      <li class="es">Mauricio no habla con nadie.</li>
+      <li class="es">Nico no canta nunca.</li>
+    </ul>
+
+    <h3>Absoluter Superlativ: -ísimo/-a</h3>
+    <p><span class="es">bonito → bonitísimo</span> · <span class="es">rico → riquísimo</span> (c→qu) · <span class="es">largo → larguísimo</span> (g→gu).</p>
+
+    <h3>Präsens unregelmäßig (Wdh.)</h3>
+    <p><span class="es">preferir → prefiero · empezar → empieza · salir → sale · coger → coge</span>.</p>` },
+
+  { type:"quiz", title:"Estación 2 · Quiz", intro:"Alle Fragen <b>richtig</b> = Vertiefung frei.",
+    questions:[
+      { type:"open", q:"dar (ellos): «Mis tíos me ___ un regalo.»",
+        accept:["dieron"], fb:"<b>dieron</b> – <i>dar</i>: di, diste, dio, dimos, disteis, dieron." },
+      { type:"open", q:"poder (él/ella): «Carlos ___ comer mucho.»",
+        accept:["pudo"], fb:"<b>pudo</b> – u-Stamm: pude, pudiste, pudo …" },
+      { type:"open", q:"ponerse (él/ella): «Mi tía se ___ una gorra divertida.»",
+        accept:["puso"], fb:"<b>puso</b> – u-Stamm: puse, pusiste, puso …" },
+      { type:"open", q:"tener (él/ella): «Mi tío ___ que ayudar.»",
+        accept:["tuvo"], fb:"<b>tuvo</b> – u-Stamm: tuve, tuviste, tuvo …" },
+      { type:"open", q:"dar (tú): «¿___ tú el dinero a tu hermano?»",
+        accept:["diste"], fb:"<b>diste</b> – tú-Form von <i>dar</i> (ohne Akzent)." },
+      { type:"open", q:"tener (vosotros): «¿___ vosotros tiempo ayer?»",
+        accept:["tuvisteis"], fb:"<b>tuvisteis</b> – vosotros-Form von <i>tener</i>." },
+      { type:"open", q:"Schreibe «Nadie vino.» mit doppelter Verneinung:",
+        accept:["no vino nadie","no vino nadie."], fb:"<b>No vino nadie.</b>" },
+      { type:"open", q:"Absoluter Superlativ von «rico»:",
+        accept:["riquísimo","riquísima"], fb:"<b>riquísimo</b> – c→qu." },
+      { type:"open", q:"Absoluter Superlativ von «largo»:",
+        accept:["larguísimo","larguísima"], fb:"<b>larguísimo</b> – g→gu." },
+      { type:"open", q:"pedir (él/ella): «Ella ___ un jugo en el chiringuito.»",
+        accept:["pidió"], fb:"<b>pidió</b> – Stammwechsel e→i in der 3. Person." },
+      { type:"open", q:"llegar (yo): «Ayer ___ muy cansado a casa.»",
+        accept:["llegué"], fb:"<b>llegué</b> – g→gu in der yo-Form." },
+      { type:"mc", q:"Welcher Satz ist korrekt verneint?",
+        opts:["Mauricio no estudia con nadie.","Mauricio no estudia con alguien.","Mauricio estudia con nadie."], correct:0,
+        fb:"Doppelte Verneinung: <i>no … con nadie</i>." },
+      { type:"mc", q:"Präsens (Wdh.): «(preferir) yo ___ el verano.»",
+        opts:["prefiero","prefero","preffiero"], correct:0,
+        fb:"<b>prefiero</b> – Diphthong e→ie." }
+    ] },
+
+  { type:"deepen", title:"Estación 3 · Vertiefung", body:`
+    <h3>Indefinido vs. presente – Zeitmarker</h3>
+    <table>
+      <tr><th>Zeitmarker</th><th>Zeit</th><th>Beispiel</th></tr>
+      <tr><td class="es">ayer, la semana pasada, el sábado</td><td>Indefinido</td><td class="es">Ayer estuve en la costa.</td></tr>
+      <tr><td class="es">normalmente, siempre, todos los días</td><td>Presente</td><td class="es">Normalmente como en casa.</td></tr>
+    </table>
+    <h3>Eindrücke abwägen</h3>
+    <ul>
+      <li class="es">Aunque el viaje fue larguísimo, valió la pena.</li>
+      <li class="es">La comida fue riquísima; en cambio, el chipotle fue demasiado picante para mí.</li>
+    </ul>
+    <div class="box gram"><strong>Rechtschreibwechsel:</strong> c→qu (busqué, riquísimo) · g→gu (llegué, larguísimo) · z→c (empecé).</div>
+    <div class="box kultur"><strong>Transfer:</strong> Vergleiche <span class="es">la fiesta de quince</span> mit einem Fest, das du kennst. Formuliere zwei Sätze mit <span class="es">en cambio</span>.</div>` },
+
+  { type:"write", title:"Estación 4 · Schreibaufgabe", body:`
+    <h3>Schreibe einen Blogeintrag (ca. 70–90 Wörter)</h3>
+    <p>Erzähle von einer Reise oder einem Fest. Verbinde positive und kritische Eindrücke.</p>
+    <div class="box tip">Pflicht-Bausteine: <span class="es">aunque</span> oder <span class="es">en cambio</span> · ein <span class="es">-ísimo/-a</span> · eine doppelte Verneinung · mind. zwei Indefinido-Verben (di/pude/puse/tuve).</div>`,
+    checklist:[
+      "Mindestens zwei Indefinido-Verben aus Ruta B (dar/poder/poner/tener).",
+      "Doppelte Verneinung korrekt (no … nada/nadie/nunca).",
+      "Absoluter Superlativ (-ísimo/-a) mit korrekter Schreibung.",
+      "Einen Eindruck abgewogen (aunque / en cambio).",
+      "Zeitmarker und Zeitform passen zusammen.",
+      "Zusammenhängender Text mit klarem Schluss."
+    ] }
+ ],
+ takeaways:[
+  "u-Stamm: estuve/pude/puse/tuve · i-Stamm: hice/vine · dar: di/dio/dieron.",
+  "Alle 6 Personen: tú diste/pudiste/pusiste/tuviste · vosotros disteis/pudisteis/pusisteis/tuvisteis.",
+  "Stammwechsel 3. Person: pidió, durmió; yo-Form: llegué, busqué, empecé.",
+  "Doppelte Verneinung: <i>no</i> + Verb + <i>nada/nadie/nunca</i>.",
+  "Superlativ: riquísimo (c→qu), larguísimo (g→gu).",
+  "Zeitmarker steuern Indefinido vs. Presente; abwägen mit aunque/en cambio."
+ ],
+ reflexion:"Eine Mitschülerin sagt: „Doppelte Verneinung ist falsch, weil zwei Verneinungen sich aufheben.“ Erkläre mit einem Beispiel, warum <i>No vino nadie</i> trotzdem „niemand kam“ heißt."
+}
+};
+
+/* =================================================================
+   ZUSTAND
+   ================================================================= */
+let state = { testAnswers:Array(TEST.length).fill(null), assigned:null, path:null,
+              station:0, done:{}, quizPassed:{} };
+const $ = id => document.getElementById(id);
+
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+  scrollTopSafe();
+}
+function scrollTopSafe(){ try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){} }
+function restartAll(){
+  TEST = buildTest(TEST_RAW);
+  state={ testAnswers:Array(TEST.length).fill(null), assigned:null, path:null,
+          station:0, done:{}, quizPassed:{} };
+  document.documentElement.style.setProperty('--accent','#f5a623');
+   $ ('topbar').style.display='none';
+  renderTest();
+  show('intro');
+}
+
+/* ---------- Tastatur ---------- */
+let lastField=null;
+document.addEventListener('focusin',e=>{
+  if(e.target.classList&&e.target.classList.contains('spinput')) lastField=e.target;
+});
+function insChar(c){
+  const el=lastField; if(!el) return;
+  const s=el.selectionStart??el.value.length, en=el.selectionEnd??el.value.length;
+  el.value=el.value.slice(0,s)+c+el.value.slice(en);
+  const p=s+c.length; el.focus();
+  try{el.setSelectionRange(p,p);}catch(e){}
+}
+function keyboardHTML(){
+  const keys=["á","é","í","ó","ú","ü","ñ","¿","¡"];
+  let h='<div class="keyboard"><span class="kbhint">Spanische Sonderzeichen:</span>';
+  keys.forEach(k=>h+=`<button type="button" onclick="insChar('$ {k}')">${k}</button>`);
+  h+='</div>';
+  return h;
+}
+
+/* ---------- Normalisierung ---------- */
+function norm(s){ return s.toLowerCase().trim().replace(/[¡!¿?.,;:«»"']/g,'').replace(/\s+/g,' ').trim(); }
+function deAcc(s){ return s.replace(/[áàä]/g,'a').replace(/[éè]/g,'e').replace(/[íì]/g,'i').replace(/[óò]/g,'o').replace(/[úùü]/g,'u').replace(/ñ/g,'n'); }
+
+/* =================================================================
+   EINGANGSTEST – Render & Logik
+   ================================================================= */
+function renderTest(){
+  let h='';
+  TEST.forEach((item,i)=>{
+    h+=`<div class="q" id="q${i}"><div class="qtext">${i+1}. ${item.q}</div>`;
+    item.opts.forEach((o,j)=>h+=`<button class="opt" onclick="answerTest(${i},${j})">${o}</button>`);
+    h+=`<div class="fb" id="fb${i}"></div></div>`;
+  });
+  $('testbox').innerHTML=h;
+  $('testprogress').textContent='0 / '+TEST.length+' beantwortet';
+   $ ('test-result-btn').classList.add('hidden');
+}
+
+function answerTest(i,j){
+  if(state.testAnswers[i]!==null) return;
+  state.testAnswers[i]=j;
+  const q= $ ('q'+i), opts=q.querySelectorAll('.opt'), correct=TEST[i].correct;
+  opts.forEach((b,k)=>{ b.disabled=true; if(k===correct)b.classList.add('ok'); if(k===j&&j!==correct)b.classList.add('no'); });
+  const fb=$('fb'+i), right=(j===correct);
+  fb.className='fb show '+(right?'ok':'no');
+  fb.innerHTML=(right?'✅ ':'❌ ')+TEST[i].fb;
+  const answered=state.testAnswers.filter(a=>a!==null).length;
+   $ ('testprogress').textContent=` $ {answered} / ${TEST.length} beantwortet`;
+  if(answered===TEST.length)  $ ('test-result-btn').classList.remove('hidden');
+}
+
+function finishTest(){
+  let score=0;
+  state.testAnswers.forEach((a,i)=>{ if(a===TEST[i].correct) score++; });
+  let p,txt;
+  if(score<=2){ p='C'; txt=`Du hast <b> $ {score} von 6</b> richtig. Dein Lernweg: <b>Ruta C · Einstieg</b>.`; }
+  else if(score<=4){ p='A'; txt=`Du hast <b>${score} von 6</b> richtig. Dein Lernweg: <b>Ruta A · Aufbau</b>.`; }
+  else { p='B'; txt=`Du hast <b>${score} von 6</b> richtig. Dein Lernweg: <b>Ruta B · Vertiefung</b>.`; }
+  state.assigned=p;
+  $('result-intro').innerHTML=txt;
+  const pa=PATHS[p];
+  $('result-card').innerHTML=`<div class="pathcard ${pa.cls}"><span class="badge">${pa.name}</span>
+    <h3>4 Stationen: Info → Quiz → Vertiefung → Schreibaufgabe</h3>
+    <p>Die Vertiefung schaltet sich erst frei, wenn du alle Quizfragen richtig beantwortet hast.</p></div>`;
+  show('result');
+}
+function startAssigned(){ startPath(state.assigned); }
+
+/* =================================================================
+   LERNWEG
+   ================================================================= */
+function startPath(p){
+  state.path=p; state.station=0;
+  if(!state.done[p]) state.done[p]=[false,false,false,false];
+  if(state.quizPassed[p]===undefined) state.quizPassed[p]=false;
+  document.documentElement.style.setProperty('--accent', PATHS[p].color);
+  $('topbar').style.display='block';
+  renderStation(); show('path');
+}
+function isUnlocked(i){ return i<=1 ? true : state.quizPassed[state.path]===true; }
+
+function renderStationbar(){
+  const p=PATHS[state.path], names=['Info','Quiz','Vertiefung','Schreiben'];
+  let h='';
+  p.stations.forEach((s,i)=>{
+    const locked=!isUnlocked(i);
+    const cls=(i===state.station?'cur ':'')+(state.done[state.path][i]?'done ':'')+(locked?'locked':'');
+    h+=`<div class="st ${cls}" onclick="gotoStation(${i})"><span class="n">${i+1}</span>${names[i]}${locked?' <span class="lk">🔒</span>':''}</div>`;
+  });
+   $ ('stationbar').innerHTML=h;
+}
+function gotoStation(i){
+  if(!isUnlocked(i)){ flashGate(); return; }
+  state.station=i; renderStation(); scrollTopSafe();
+}
+function flashGate(){
+  const b= $ ('gatebanner');
+  if(b){ b.className='banner gate show'; b.textContent='🔒 Beantworte zuerst alle Quizfragen richtig.'; setTimeout(()=>b.classList.remove('show'),3500); }
+}
+function updateTopbar(){
+  const p=PATHS[state.path], done=state.done[state.path].filter(Boolean).length;
+  $('tb-tag').textContent=p.name; $('tb-tag').style.background=p.dim; $('tb-tag').style.color=p.color;
+  $('tb-label').textContent=`Estación ${state.station+1}/4 · ${done} erledigt`;
+  const bar= $ ('tb-bar'); bar.style.width=(done/4*100)+'%'; bar.style.background=p.color;
+}
+
+function renderStation(){
+  renderStationbar(); updateTopbar();
+  const p=PATHS[state.path], s=p.stations[state.station], C= $ ('stationcontent');
+  let h=`<div class="card"><h2 style="color:${p.color}">${s.title}</h2>`;
+  if(s.type==='info'||s.type==='deepen'){
+    h+=s.body; h+=navButtons();
+  } else if(s.type==='quiz'){
+    h+=`<p class="lead">${s.intro}</p>`;
+    h+=`<div class="banner gate" id="gatebanner"></div>`;
+    h+=`<div id="quizbox"></div>`;
+    h+=`<div class="banner pass" id="passbanner">✅ Super! Alle Antworten richtig – die Vertiefung ist jetzt freigeschaltet.</div>`;
+    h+=`<div class="scoreline" id="quizscore"></div>`;
+    h+=navButtons();
+  } else if(s.type==='write'){
+    h+=s.body; h+=keyboardHTML();
+    h+=`<textarea class="spinput" id="writearea" ="Schreibe deinen Text hier auf Spanisch…"></textarea>`;
+    h+=`<h3>Checkliste</h3><div>`;
+    s.checklist.forEach((c,i)=>h+=`<label class="check"><input type="checkbox" id="ck${i}" onchange="checkWrite()"><span>${c}</span></label>`);
+    h+=`</div><div class="scoreline" id="writescore"></div>`;
+    h+=navButtons();
+  }
+  h+=`</div>`;
+  C.innerHTML=h;
+
+  if(s.type==='info'||s.type==='deepen') markDone(state.station);
+  if(s.type==='quiz'){ renderQuiz(s); if(state.quizPassed[state.path]) onQuizPassedUI(false); }
+  if(state.station===3) maybeRenderEnd();
+}
+
+function navButtons(){
+  const last=state.station===3;
+  let h=`<div class="btnrow">`;
+  if(state.station>0) h+=`<button class="btn ghost" onclick="gotoStation(${state.station-1})">← Zurück</button>`;
+  if(!last){
+    const next=state.station+1;
+    const locked=!isUnlocked(next);
+    if(state.station===1&&locked){
+      h+=`<button class="btn" id="nextbtn" disabled>Weiter zur Vertiefung 🔒</button>`;
+    } else {
+      h+=`<button class="btn" onclick="gotoStation(${next})">Weiter →</button>`;
+    }
+  } else {
+    h+=`<button class="btn" onclick="markDone(3);maybeRenderEnd();scrollEnd()">Station abschließen ✓</button>`;
+  }
+  h+=`</div>`;
+  return h;
+}
+function markDone(i){ state.done[state.path][i]=true; renderStationbar(); updateTopbar(); }
+
+/* ---------- Quiz ---------- */
+let quizSolved=[];
+function renderQuiz(s){
+  quizSolved=Array(s.questions.length).fill(false);
+  let h='';
+  s.questions.forEach((item,i)=>{
+    const meta=item.type==='open'?'Freie Eingabe':'Multiple Choice';
+    h+=`<div class="q" id="sq${i}"><div class="qtext">${i+1}. ${item.q}</div><div class="qmeta">${meta}</div>`;
+    if(item.type==='mc'){
+      item.opts.forEach((o,j)=>h+=`<button class="opt" onclick="answerMC(${i},${j})">${o}</button>`);
+    } else {
+      h+=`<div class="openrow"><input class="spinput" id="in${i}" autocomplete="off" spellcheck="false" placeholder="Antwort…" onkeydown="if(event.key==='Enter'){checkOpen(${i})}">`;
+      h+=`<button class="btn" onclick="checkOpen(${i})">Prüfen</button></div>`;
+      h+=keyboardHTML();
+    }
+    h+=`<div class="fb" id="sfb${i}"></div></div>`;
+  });
+  $('quizbox').innerHTML=h;
+  updateQuizScore(s);
+}
+
+function answerMC(i,j){
+  if(quizSolved[i]) return;
+  const s=PATHS[state.path].stations[state.station], correct=s.questions[i].correct;
+  const q=$('sq'+i), opts=q.querySelectorAll('.opt'), fb=$('sfb'+i), right=(j===correct);
+  opts.forEach(b=>b.classList.remove('no'));
+  if(right){
+    quizSolved[i]=true; q.classList.add('solved');
+    opts.forEach((b,k)=>{ b.disabled=true; if(k===correct)b.classList.add('ok'); });
+    fb.className='fb show ok'; fb.innerHTML='✅ ¡Correcto! '+s.questions[i].fb;
+  } else {
+    opts[j].classList.add('no');
+    fb.className='fb show no'; fb.innerHTML='❌ '+s.questions[i].fb+' <br><b>Versuch es noch einmal.</b>';
+  }
+  afterAnswer(s);
+}
+
+function checkOpen(i){
+  if(quizSolved[i]) return;
+  const s=PATHS[state.path].stations[state.station], item=s.questions[i];
+  const val=$('in'+i).value, inp=norm(val), accepts=item.accept.map(norm);
+  const fb=$('sfb'+i);
+  if(!inp){ fb.className='fb show no'; fb.innerHTML='Bitte zuerst etwas eingeben.'; return; }
+  if(accepts.includes(inp)){
+    quizSolved[i]=true; $('sq'+i).classList.add('solved');
+    $('in'+i).classList.add('ok'); $('in'+i).disabled=true;
+    fb.className='fb show ok'; fb.innerHTML='✅ ¡Correcto! '+item.fb;
+  } else if(accepts.map(deAcc).includes(deAcc(inp))){
+    fb.className='fb show almost'; fb.innerHTML='🟡 Fast! Achte genau auf den <b>Akzent</b>. Nutze die Tastatur und versuche es noch einmal.';
+  } else {
+    fb.className='fb show no'; fb.innerHTML='❌ Noch nicht richtig. '+item.fb+' <br><b>Versuch es noch einmal.</b>';
+  }
+  afterAnswer(s);
+}
+
+function afterAnswer(s){
+  updateQuizScore(s);
+  const all=quizSolved.every(Boolean);
+  if(all&&!state.quizPassed[state.path]){
+    state.quizPassed[state.path]=true; markDone(1); onQuizPassedUI(true);
+  }
+}
+
+function updateQuizScore(s){
+  const n=quizSolved.filter(Boolean).length;
+  const el=$('quizscore'); if(el) el.textContent=`${n} / ${s.questions.length} richtig gelöst`;
+}
+
+function onQuizPassedUI(scroll){
+  const pb=$('passbanner'); if(pb) pb.classList.add('show');
+  renderStationbar();
+  const nb=$('nextbtn');
+  if(nb){ nb.outerHTML=`<button class="btn" onclick="gotoStation(2)">Weiter zur Vertiefung →</button>`; }
+  if(scroll){ const pb2=$('passbanner'); if(pb2) try{pb2.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){} }
+}
+
+/* ---------- Schreibaufgabe ---------- */
+function checkWrite(){
+  const s=PATHS[state.path].stations[state.station];
+  let n=0; s.checklist.forEach((c,i)=>{ if($('ck'+i)&&$('ck'+i).checked) n++; });
+  $('writescore').textContent=`${n} / ${s.checklist.length} Punkte abgehakt`;
+  if(n>=Math.ceil(s.checklist.length*0.6)) markDone(3);
+}
+
+/* ---------- Abschluss ---------- */
+function maybeRenderEnd(){
+  if($('endblock')) return;
+  const p=PATHS[state.path];
+  let h=`<div id="endblock"><div class="takeaways"><h3>📌 Key Takeaways · ${p.name}</h3><ul>`;
+  p.takeaways.forEach(t=>h+=`<li>${t}</li>`);
+  h+=`</ul></div><div class="reflex"><h3>🤔 Reflexionsfrage</h3><p>${p.reflexion}</p>`;
+  h+=keyboardHTML();
+  h+=`<textarea class="spinput" placeholder="Deine Antwort (optional)…"></textarea></div>
+      <div class="card"><h3>¡Lo lograste! 🎉</h3><p>Du hast diesen Lernweg abgeschlossen.</p>
+      <div class="btnrow"><button class="btn ghost" onclick="restartAll()">Zum Start ⌂</button></div></div></div>`;
+  $('stationcontent').insertAdjacentHTML('beforeend',h);
+}
+function scrollEnd(){ const e=$('endblock'); if(e) try{e.scrollIntoView({behavior:'smooth'});}catch(_){} }
+
+/* ---------- Init ---------- */
+renderTest();
+</script>
+</body>
+</html>
+
